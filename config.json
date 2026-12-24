@@ -1,5 +1,6 @@
 {
   "port": 18741,
+  "openBrowser": true,
   "defaultMode": "normal",
   "modes": [
     {

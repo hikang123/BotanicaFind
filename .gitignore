@@ -3,3 +3,6 @@ data/
 *.syso
 *.log
 dist/*.app/
+botanica-find
+botanica-find.exe
+__pycache__/

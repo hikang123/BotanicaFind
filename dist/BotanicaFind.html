@@ -1012,7 +1012,271 @@ dialog::backdrop {
 <div id="reward" role="status"></div>
 <div id="message" role="status"></div>
 <script>
-window.__BOTANICA_CONFIG__ = {"port": 18741, "defaultMode": "normal", "modes": [{"id": "easy", "label": "쉬움", "differences": 5, "hints": 3, "seconds": 75, "missPenaltySec": 3}, {"id": "normal", "label": "보통", "differences": 7, "hints": 2, "seconds": 95, "missPenaltySec": 4}, {"id": "hard", "label": "어려움", "differences": 10, "hints": 1, "seconds": 120, "missPenaltySec": 5}]};
+'use strict'
+
+function localGame(config, scenes) {
+  const KEY = 'botanica_find_v1'
+  let store = {
+    prefs: {
+      music: true,
+      sfx: true,
+      loupe: true,
+      reduced: false,
+      autoPause: true,
+      modeId: config.defaultMode || 'normal',
+      timed: false,
+      sceneIndex: 0,
+    },
+    records: [],
+    cleared: {},
+  }
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (raw) {
+      const p = JSON.parse(raw)
+      if (p && typeof p === 'object') {
+        store.prefs = { ...store.prefs, ...(p.prefs || {}) }
+        store.records = Array.isArray(p.records) ? p.records : []
+        store.cleared = p.cleared && typeof p.cleared === 'object' ? p.cleared : {}
+      }
+    }
+  } catch {}
+
+  function persist() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(store))
+    } catch {}
+  }
+
+  function rank(rec, sceneId, stars) {
+    const list = [rec, ...store.records].sort((a, b) => {
+      if (a.score !== b.score) return b.score - a.score
+      if (a.elapsedMs !== b.elapsedMs) return a.elapsedMs - b.elapsedMs
+      return b.accuracy - a.accuracy
+    })
+    const counts = {}
+    store.records = list.filter((r) => {
+      const k = `${r.modeId}:${r.timed ? 'rush' : 'classic'}`
+      counts[k] = (counts[k] || 0) + 1
+      return counts[k] <= 10
+    })
+    const prev = store.cleared[sceneId] || { stars: 0, bestScore: 0 }
+    store.cleared[sceneId] = {
+      stars: Math.max(prev.stars, stars),
+      bestScore: Math.max(prev.bestScore, rec.score),
+    }
+    persist()
+  }
+
+  let r = null
+  let savedWin = false
+
+  function elapsed(now) {
+    if (!r || !r.started || r.startMs === null) return 0
+    const stop = r.endMs !== null ? r.endMs : r.pausedMs !== null ? r.pausedMs : now
+    return Math.max(0, stop - r.startMs + r.penaltyMs)
+  }
+
+  function advance(now) {
+    if (!r || !r.started || r.pausedMs !== null || r.won || r.lost) return
+    if (r.timed && elapsed(now) >= r.limitMs) {
+      r.lost = true
+      r.endMs = now
+    }
+  }
+
+  function accuracy() {
+    return !r || r.clicks === 0 ? 100 : Math.round((r.foundCount / r.clicks) * 100)
+  }
+
+  function stars() {
+    if (!r || !r.won) return 0
+    const a = accuracy()
+    return a >= 88 && r.hintsUsed === 0 ? 3 : a >= 70 ? 2 : 1
+  }
+
+  function snap(now, extra = {}) {
+    advance(now)
+    let el = elapsed(now)
+    if (r.timed) el = Math.min(el, r.limitMs)
+    const rem = r.timed ? Math.max(0, r.limitMs - el) : 0
+    return {
+      sceneIndex: r.sceneIndex,
+      sceneId: r.scene.id,
+      sceneTitle: r.scene.title,
+      modeId: r.mode.id,
+      modeLabel: r.mode.label,
+      timed: r.timed,
+      started: r.started,
+      paused: r.pausedMs !== null,
+      won: r.won,
+      lost: r.lost,
+      differences: r.diffs.map((d) => ({ ...d })),
+      foundCount: r.foundCount,
+      totalDiffs: r.diffs.length,
+      hintsLeft: r.hintsLeft,
+      hintsUsed: r.hintsUsed,
+      clicks: r.clicks,
+      misses: r.misses,
+      score: r.score,
+      combo: r.combo,
+      bestCombo: r.bestCombo,
+      elapsedMs: el,
+      limitMs: r.limitMs,
+      remainingMs: rem,
+      accuracy: accuracy(),
+      stars: stars(),
+      hintTargetIndex: r.hintTarget,
+      hintUntil: r.hintUntil,
+      hintActive: r.hintTarget !== null && now < r.hintUntil,
+      finished: false,
+      ...extra,
+    }
+  }
+
+  return function offline(action, extra = {}) {
+    const now = typeof extra.now === 'number' ? extra.now : Math.round(performance.now())
+    if (action === 'config') return config
+    if (action === 'profile') return store
+    if (action === 'prefs') {
+      if (extra.prefs) {
+        store.prefs = { ...store.prefs, ...extra.prefs }
+        persist()
+      }
+      return store
+    }
+    if (action === 'new') {
+      const mode = config.modes.find((m) => m.id === (extra.mode || config.defaultMode)) || config.modes[0]
+      const idx = ((extra.sceneIndex || 0) % scenes.length + scenes.length) % scenes.length
+      const sc = scenes[idx]
+      const count = Math.min(mode.differences, sc.differences.length)
+      r = {
+        mode,
+        sceneIndex: idx,
+        scene: sc,
+        diffs: sc.differences.slice(0, count).map((d, i) => ({ ...d, index: i, found: false })),
+        timed: !!extra.timed,
+        limitMs: (mode.seconds || 95) * 1000,
+        missPenaltyMs: (mode.missPenaltySec || 3) * 1000,
+        hintsLeft: mode.hints,
+        hintsUsed: 0,
+        clicks: 0,
+        misses: 0,
+        foundCount: 0,
+        combo: 0,
+        bestCombo: 0,
+        score: 0,
+        started: false,
+        won: false,
+        lost: false,
+        startMs: null,
+        endMs: null,
+        pausedMs: null,
+        penaltyMs: 0,
+        hintTarget: null,
+        hintUntil: 0,
+      }
+      savedWin = false
+      return snap(now)
+    }
+    if (!r) return { error: 'no session' }
+    advance(now)
+    const ev = {}
+    if (action !== 'sync' && !r.won && !r.lost) {
+      if (action === 'start') {
+        if (!r.started) {
+          r.started = true
+          r.startMs = now
+        }
+      } else if (!r.started) {
+        ev.ignored = true
+      } else {
+        if (action === 'resume' && r.pausedMs !== null) {
+          const d = now - r.pausedMs
+          if (r.startMs !== null) r.startMs += d
+          if (r.hintUntil) r.hintUntil += d
+          r.pausedMs = null
+        } else if (r.pausedMs !== null) {
+          if (action === 'click') ev.ignored = true
+        } else {
+          if (action === 'pause') r.pausedMs = now
+          else if (action === 'hint') {
+            const t = r.diffs.find((d) => !d.found)
+            if (r.hintsLeft > 0 && t) {
+              r.hintsLeft--
+              r.hintsUsed++
+              r.combo = 0
+              r.hintTarget = t.index
+              r.hintUntil = now + 4000
+              ev.hintOk = true
+              ev.hintDiff = { ...t }
+            } else ev.hintOk = false
+          } else if (action === 'click') {
+            const px = Number(extra.x), py = Number(extra.y)
+            r.clicks++
+            let m = null, best = Infinity
+            for (const d of r.diffs) {
+              if (d.found) continue
+              const dist = Math.hypot(px - d.x, py - d.y)
+              if (dist <= Math.max(d.r, 36) && dist < best) { best = dist; m = d }
+            }
+            if (m) {
+              m.found = true
+              r.foundCount++
+              r.combo++
+              r.bestCombo = Math.max(r.bestCombo, r.combo)
+              const pts = Math.min(350, 120 + (r.combo - 1) * 45)
+              r.score += pts
+              let bonusSec = 0
+              if (r.timed && r.combo >= 2) { bonusSec = 5; r.limitMs += 5000 }
+              if (r.hintTarget === m.index) { r.hintTarget = null; r.hintUntil = 0 }
+              if (r.foundCount >= r.diffs.length) {
+                r.won = true
+                r.endMs = now
+                r.score += Math.round((r.foundCount / r.clicks) * 250)
+                if (r.timed) r.score += Math.max(0, Math.floor((r.limitMs - elapsed(now)) / 1000)) * 8
+              }
+              Object.assign(ev, { hit: true, diff: { ...m }, points: pts, bonusSec })
+            } else {
+              r.misses++
+              r.combo = 0
+              let penaltySec = 0
+              if (r.timed) {
+                penaltySec = Math.round(r.missPenaltyMs / 1000)
+                r.penaltyMs += r.missPenaltyMs
+                if (elapsed(now) >= r.limitMs) { r.lost = true; r.endMs = now }
+              }
+              Object.assign(ev, { hit: false, x: px, y: py, penaltySec })
+            }
+          }
+        }
+      }
+    }
+    const out = snap(now, ev)
+    if (out.won && !savedWin) {
+      savedWin = true
+      out.finished = true
+      rank(
+        {
+          sceneTitle: r.scene.title,
+          modeId: r.mode.id,
+          modeLabel: r.mode.label,
+          timed: r.timed,
+          score: out.score,
+          elapsedMs: out.elapsedMs,
+          accuracy: out.accuracy,
+          date: new Date().toISOString().slice(0, 10),
+        },
+        r.scene.id,
+        out.stars,
+      )
+    }
+    return out
+  }
+}
+
+;
+const offline = localGame({"port": 18741, "openBrowser": true, "defaultMode": "normal", "modes": [{"id": "easy", "label": "쉬움", "differences": 5, "hints": 3, "seconds": 75, "missPenaltySec": 3}, {"id": "normal", "label": "보통", "differences": 7, "hints": 2, "seconds": 95, "missPenaltySec": 4}, {"id": "hard", "label": "어려움", "differences": 10, "hints": 1, "seconds": 120, "missPenaltySec": 5}]}, [{"id": "conservatory", "title": "유리 온실의 아침", "differences": [{"x": 512, "y": 118, "r": 50, "label": "스테인드글라스 장미창 색"}, {"x": 210, "y": 252, "r": 46, "label": "매달린 화분의 덩굴"}, {"x": 830, "y": 207, "r": 46, "label": "황동 랜턴의 불빛"}, {"x": 210, "y": 440, "r": 54, "label": "몬스테라 화분 색상"}, {"x": 432, "y": 435, "r": 54, "label": "황동 물뿌리개 방향"}, {"x": 682, "y": 336, "r": 40, "label": "난초 꽃송이 개수"}, {"x": 892, "y": 316, "r": 42, "label": "고사리 위의 황금 나비"}, {"x": 355, "y": 215, "r": 44, "label": "날아가는 나비 색상"}, {"x": 340, "y": 538, "r": 46, "label": "책 더미 맨 위의 붉은 책"}, {"x": 652, "y": 684, "r": 44, "label": "고양이 목의 방울"}]}, {"id": "lotus-pond", "title": "연못의 수련 정원", "differences": [{"x": 259, "y": 64, "r": 46, "label": "나무 데크 위의 등불"}, {"x": 883, "y": 156, "r": 44, "label": "석등 안의 불빛"}, {"x": 465, "y": 395, "r": 50, "label": "중앙의 작은 연잎"}, {"x": 205, "y": 305, "r": 48, "label": "왼쪽 수련 꽃 색상"}, {"x": 265, "y": 580, "r": 46, "label": "아래쪽 분홍 수련"}, {"x": 565, "y": 590, "r": 46, "label": "오른쪽 아래 수련 색상"}, {"x": 435, "y": 495, "r": 54, "label": "주황 비단잉어의 방향"}, {"x": 755, "y": 620, "r": 52, "label": "오른쪽 비단잉어 색상"}, {"x": 505, "y": 125, "r": 44, "label": "물 위의 잠자리"}, {"x": 795, "y": 385, "r": 44, "label": "연잎 위의 청개구리"}]}, {"id": "apothecary", "title": "허브 약초사의 책상", "differences": [{"x": 165, "y": 170, "r": 48, "label": "왼쪽 첫 번째 약병 색상"}, {"x": 385, "y": 80, "r": 42, "label": "세 번째 약병 코르크 마개"}, {"x": 895, "y": 135, "r": 50, "label": "오른쪽 끝 라벤더 다발"}, {"x": 190, "y": 345, "r": 50, "label": "중간 선반 발광 약병"}, {"x": 495, "y": 315, "r": 56, "label": "황동 천칭 저울의 기울기"}, {"x": 827, "y": 352, "r": 42, "label": "테라리움 안의 버섯"}, {"x": 412, "y": 645, "r": 48, "label": "스케치북 속 꽃 색깔"}, {"x": 185, "y": 585, "r": 46, "label": "돌절구의 절굿공이"}, {"x": 814, "y": 516, "r": 44, "label": "밀랍 양초의 불꽃"}, {"x": 912, "y": 635, "r": 48, "label": "깃털 펜의 색상"}]}, {"id": "mushroom-glade", "title": "버섯 요정의 숲길", "differences": [{"x": 845, "y": 118, "r": 52, "label": "밤하늘의 달 모양"}, {"x": 220, "y": 405, "r": 62, "label": "거대 버섯 갓의 색상"}, {"x": 355, "y": 565, "r": 48, "label": "작은 주황 버섯"}, {"x": 690, "y": 415, "r": 56, "label": "푸른 버섯의 반점 색상"}, {"x": 860, "y": 505, "r": 52, "label": "오른쪽 버섯 갓 색상"}, {"x": 175, "y": 185, "r": 48, "label": "나뭇가지 위의 부엉이"}, {"x": 512, "y": 235, "r": 46, "label": "중앙의 황금 반딧불이"}, {"x": 132, "y": 648, "r": 44, "label": "고사리 위의 노란 꽃"}, {"x": 652, "y": 670, "r": 44, "label": "이끼 돌 위의 달팽이"}, {"x": 412, "y": 115, "r": 46, "label": "발광 덩굴 열매 색상"}]}, {"id": "cactus-pavilion", "title": "선인장 사막 온실", "differences": [{"x": 512, "y": 175, "r": 56, "label": "사막 태양의 크기"}, {"x": 274, "y": 335, "r": 48, "label": "사와로 선인장 오른쪽 팔"}, {"x": 214, "y": 230, "r": 42, "label": "선인장 꼭대기 꽃"}, {"x": 395, "y": 572, "r": 48, "label": "화분 무늬 띠 색상"}, {"x": 668, "y": 405, "r": 46, "label": "부채선인장 오른쪽 잎"}, {"x": 828, "y": 390, "r": 54, "label": "기둥 선인장 색상"}, {"x": 315, "y": 262, "r": 42, "label": "마크라메 화분 술 장식"}, {"x": 512, "y": 692, "r": 56, "label": "러그 다이아몬드 문양 색"}, {"x": 182, "y": 668, "r": 48, "label": "모래 위의 사막 도마뱀"}, {"x": 785, "y": 172, "r": 48, "label": "하늘을 나는 새의 수"}]}, {"id": "butterfly-pavilion", "title": "나비의 화원", "differences": [{"x": 512, "y": 478, "r": 56, "label": "정원 벤치 색상"}, {"x": 155, "y": 195, "r": 54, "label": "매달린 황금 새장"}, {"x": 155, "y": 540, "r": 54, "label": "왼쪽 수국 꽃 색상"}, {"x": 795, "y": 560, "r": 44, "label": "오른쪽 수국 꽃송이"}, {"x": 576, "y": 635, "r": 44, "label": "네 번째 튤립 색상"}, {"x": 512, "y": 160, "r": 48, "label": "중앙 상단 제왕나비"}, {"x": 315, "y": 290, "r": 48, "label": "왼쪽 날아가는 나비 색"}, {"x": 755, "y": 215, "r": 48, "label": "오른쪽 상단 분홍 나비"}, {"x": 645, "y": 375, "r": 44, "label": "벤치 위 노란 나비 각도"}, {"x": 412, "y": 500, "r": 48, "label": "벤치 위의 밀짚모자"}]}, {"id": "autumn-tea", "title": "단풍 찻집 정원", "differences": [{"x": 220, "y": 130, "r": 50, "label": "왼쪽 종이 등불 색상"}, {"x": 512, "y": 112, "r": 50, "label": "가운데 매달린 등불"}, {"x": 455, "y": 595, "r": 58, "label": "도자기 찻주전자 색상"}, {"x": 558, "y": 515, "r": 46, "label": "주전자에서 피어오르는 김"}, {"x": 732, "y": 646, "r": 44, "label": "오른쪽 두 번째 찻잔"}, {"x": 282, "y": 636, "r": 44, "label": "접시 위의 화과자 색상"}, {"x": 130, "y": 472, "r": 52, "label": "분재 화분 색상"}, {"x": 790, "y": 326, "r": 46, "label": "단풍나무 잎 색상"}, {"x": 355, "y": 330, "r": 44, "label": "떨어지는 단풍잎"}, {"x": 92, "y": 195, "r": 48, "label": "왼쪽 상단 풍경 종"}]}, {"id": "biolum-dome", "title": "야간 발광 온실", "differences": [{"x": 512, "y": 340, "r": 56, "label": "중앙 달빛꽃 색상"}, {"x": 418, "y": 415, "r": 44, "label": "왼쪽 달빛꽃 봉오리"}, {"x": 608, "y": 412, "r": 44, "label": "오른쪽 달빛꽃 색상"}, {"x": 136, "y": 535, "r": 46, "label": "왼쪽 보라색 수정 기둥"}, {"x": 825, "y": 505, "r": 54, "label": "오른쪽 수정 기둥 색상"}, {"x": 318, "y": 618, "r": 46, "label": "왼쪽 반딧불이 병 불빛"}, {"x": 710, "y": 622, "r": 46, "label": "오른쪽 반딧불이 유리병"}, {"x": 275, "y": 215, "r": 48, "label": "왼쪽 발광 나방"}, {"x": 765, "y": 225, "r": 48, "label": "오른쪽 발광 나방 색상"}, {"x": 520, "y": 125, "r": 50, "label": "밤하늘의 별똥별"}]}]);
 ;
 'use strict'
 
@@ -2576,150 +2840,14 @@ window.BotanicaAudio = (() => {
   }
 
   const SCENES = [
-    {
-      id: 'conservatory',
-      title: '유리 온실의 아침',
-      desc: '아침 햇살이 스며드는 빅토리아 양식 온실에서 미세한 변화를 찾아보세요.',
-      render: renderConservatory,
-      differences: [
-        { x: 512, y: 118, r: 50, label: '스테인드글라스 장미창 색' },
-        { x: 210, y: 252, r: 46, label: '매달린 화분의 덩굴' },
-        { x: 830, y: 207, r: 46, label: '황동 랜턴의 불빛' },
-        { x: 210, y: 440, r: 54, label: '몬스테라 화분 색상' },
-        { x: 432, y: 435, r: 54, label: '황동 물뿌리개 방향' },
-        { x: 682, y: 336, r: 40, label: '난초 꽃송이 개수' },
-        { x: 892, y: 316, r: 42, label: '고사리 위의 황금 나비' },
-        { x: 355, y: 215, r: 44, label: '날아가는 나비 색상' },
-        { x: 340, y: 538, r: 46, label: '책 더미 맨 위의 붉은 책' },
-        { x: 652, y: 684, r: 44, label: '고양이 목의 방울' },
-      ],
-    },
-    {
-      id: 'lotus-pond',
-      title: '연못의 수련 정원',
-      desc: '고요한 연못 위 수련과 비단잉어 사이에 숨어 있는 차이를 발견하세요.',
-      render: renderLotusPond,
-      differences: [
-        { x: 259, y: 64, r: 46, label: '나무 데크 위의 등불' },
-        { x: 883, y: 156, r: 44, label: '석등 안의 불빛' },
-        { x: 465, y: 395, r: 50, label: '중앙의 작은 연잎' },
-        { x: 205, y: 305, r: 48, label: '왼쪽 수련 꽃 색상' },
-        { x: 265, y: 580, r: 46, label: '아래쪽 분홍 수련' },
-        { x: 565, y: 590, r: 46, label: '오른쪽 아래 수련 색상' },
-        { x: 435, y: 495, r: 54, label: '주황 비단잉어의 방향' },
-        { x: 755, y: 620, r: 52, label: '오른쪽 비단잉어 색상' },
-        { x: 505, y: 125, r: 44, label: '물 위의 잠자리' },
-        { x: 795, y: 385, r: 44, label: '연잎 위의 청개구리' },
-      ],
-    },
-    {
-      id: 'apothecary',
-      title: '허브 약초사의 책상',
-      desc: '향긋한 라벤더와 유리 약병이 가득한 약초사의 작업대를 살펴보세요.',
-      render: renderApothecary,
-      differences: [
-        { x: 165, y: 170, r: 48, label: '왼쪽 첫 번째 약병 색상' },
-        { x: 385, y: 80, r: 42, label: '세 번째 약병 코르크 마개' },
-        { x: 895, y: 135, r: 50, label: '오른쪽 끝 라벤더 다발' },
-        { x: 190, y: 345, r: 50, label: '중간 선반 발광 약병' },
-        { x: 495, y: 315, r: 56, label: '황동 천칭 저울의 기울기' },
-        { x: 827, y: 352, r: 42, label: '테라리움 안의 버섯' },
-        { x: 412, y: 645, r: 48, label: '스케치북 속 꽃 색깔' },
-        { x: 185, y: 585, r: 46, label: '돌절구의 절굿공이' },
-        { x: 814, y: 516, r: 44, label: '밀랍 양초의 불꽃' },
-        { x: 912, y: 635, r: 48, label: '깃털 펜의 색상' },
-      ],
-    },
-    {
-      id: 'mushroom-glade',
-      title: '버섯 요정의 숲길',
-      desc: '달빛과 반딧불이가 반짝이는 신비로운 버섯 숲속을 탐색해 보세요.',
-      render: renderMushroomGlade,
-      differences: [
-        { x: 845, y: 118, r: 52, label: '밤하늘의 달 모양' },
-        { x: 220, y: 405, r: 62, label: '거대 버섯 갓의 색상' },
-        { x: 355, y: 565, r: 48, label: '작은 주황 버섯' },
-        { x: 690, y: 415, r: 56, label: '푸른 버섯의 반점 색상' },
-        { x: 860, y: 505, r: 52, label: '오른쪽 버섯 갓 색상' },
-        { x: 175, y: 185, r: 48, label: '나뭇가지 위의 부엉이' },
-        { x: 512, y: 235, r: 46, label: '중앙의 황금 반딧불이' },
-        { x: 132, y: 648, r: 44, label: '고사리 위의 노란 꽃' },
-        { x: 652, y: 670, r: 44, label: '이끼 돌 위의 달팽이' },
-        { x: 412, y: 115, r: 46, label: '발광 덩굴 열매 색상' },
-      ],
-    },
-    {
-      id: 'cactus-pavilion',
-      title: '선인장 사막 온실',
-      desc: '따뜻한 테라코타 아치 아래 피어난 사막 식물들의 차이를 찾아보세요.',
-      render: renderCactusPavilion,
-      differences: [
-        { x: 512, y: 175, r: 56, label: '사막 태양의 크기' },
-        { x: 274, y: 335, r: 48, label: '사와로 선인장 오른쪽 팔' },
-        { x: 214, y: 230, r: 42, label: '선인장 꼭대기 꽃' },
-        { x: 395, y: 572, r: 48, label: '화분 무늬 띠 색상' },
-        { x: 668, y: 405, r: 46, label: '부채선인장 오른쪽 잎' },
-        { x: 828, y: 390, r: 54, label: '기둥 선인장 색상' },
-        { x: 315, y: 262, r: 42, label: '마크라메 화분 술 장식' },
-        { x: 512, y: 692, r: 56, label: '러그 다이아몬드 문양 색' },
-        { x: 182, y: 668, r: 48, label: '모래 위의 사막 도마뱀' },
-        { x: 785, y: 172, r: 48, label: '하늘을 나는 새의 수' },
-      ],
-    },
-    {
-      id: 'butterfly-pavilion',
-      title: '나비의 화원',
-      desc: '수국과 튤립 사이를 춤추는 나비 정원에서 달라진 부분을 찾아보세요.',
-      render: renderButterflyPavilion,
-      differences: [
-        { x: 512, y: 478, r: 56, label: '정원 벤치 색상' },
-        { x: 155, y: 195, r: 54, label: '매달린 황금 새장' },
-        { x: 155, y: 540, r: 54, label: '왼쪽 수국 꽃 색상' },
-        { x: 795, y: 560, r: 44, label: '오른쪽 수국 꽃송이' },
-        { x: 576, y: 635, r: 44, label: '네 번째 튤립 색상' },
-        { x: 512, y: 160, r: 48, label: '중앙 상단 제왕나비' },
-        { x: 315, y: 290, r: 48, label: '왼쪽 날아가는 나비 색' },
-        { x: 755, y: 215, r: 48, label: '오른쪽 상단 분홍 나비' },
-        { x: 645, y: 375, r: 44, label: '벤치 위 노란 나비 각도' },
-        { x: 412, y: 500, r: 48, label: '벤치 위의 밀짚모자' },
-      ],
-    },
-    {
-      id: 'autumn-tea',
-      title: '단풍 찻집 정원',
-      desc: '붉은 단풍과 따뜻한 찻잔이 어우러진 가을 정원의 변화를 살펴보세요.',
-      render: renderAutumnTea,
-      differences: [
-        { x: 220, y: 130, r: 50, label: '왼쪽 종이 등불 색상' },
-        { x: 512, y: 112, r: 50, label: '가운데 매달린 등불' },
-        { x: 455, y: 595, r: 58, label: '도자기 찻주전자 색상' },
-        { x: 558, y: 515, r: 46, label: '주전자에서 피어오르는 김' },
-        { x: 732, y: 646, r: 44, label: '오른쪽 두 번째 찻잔' },
-        { x: 282, y: 636, r: 44, label: '접시 위의 화과자 색상' },
-        { x: 130, y: 472, r: 52, label: '분재 화분 색상' },
-        { x: 790, y: 326, r: 46, label: '단풍나무 잎 색상' },
-        { x: 355, y: 330, r: 44, label: '떨어지는 단풍잎' },
-        { x: 92, y: 195, r: 48, label: '왼쪽 상단 풍경 종' },
-      ],
-    },
-    {
-      id: 'biolum-dome',
-      title: '야간 발광 온실',
-      desc: '별빛이 내려앉은 밤의 유리 돔에서 은은하게 빛나는 차이를 찾아보세요.',
-      render: renderBiolumDome,
-      differences: [
-        { x: 512, y: 340, r: 56, label: '중앙 달빛꽃 색상' },
-        { x: 418, y: 415, r: 44, label: '왼쪽 달빛꽃 봉오리' },
-        { x: 608, y: 412, r: 44, label: '오른쪽 달빛꽃 색상' },
-        { x: 136, y: 535, r: 46, label: '왼쪽 보라색 수정 기둥' },
-        { x: 825, y: 505, r: 54, label: '오른쪽 수정 기둥 색상' },
-        { x: 318, y: 618, r: 46, label: '왼쪽 반딧불이 병 불빛' },
-        { x: 710, y: 622, r: 46, label: '오른쪽 반딧불이 유리병' },
-        { x: 275, y: 215, r: 48, label: '왼쪽 발광 나방' },
-        { x: 765, y: 225, r: 48, label: '오른쪽 발광 나방 색상' },
-        { x: 520, y: 125, r: 50, label: '밤하늘의 별똥별' },
-      ],
-    },
+    { id: 'conservatory', title: '유리 온실의 아침', desc: '아침 햇살이 스며드는 빅토리아 양식 온실에서 미세한 변화를 찾아보세요.', render: renderConservatory },
+    { id: 'lotus-pond', title: '연못의 수련 정원', desc: '고요한 연못 위 수련과 비단잉어 사이에 숨어 있는 차이를 발견하세요.', render: renderLotusPond },
+    { id: 'apothecary', title: '허브 약초사의 책상', desc: '향긋한 라벤더와 유리 약병이 가득한 약초사의 작업대를 살펴보세요.', render: renderApothecary },
+    { id: 'mushroom-glade', title: '버섯 요정의 숲길', desc: '달빛과 반딧불이가 반짝이는 신비로운 버섯 숲속을 탐색해 보세요.', render: renderMushroomGlade },
+    { id: 'cactus-pavilion', title: '선인장 사막 온실', desc: '따뜻한 테라코타 아치 아래 피어난 사막 식물들의 차이를 찾아보세요.', render: renderCactusPavilion },
+    { id: 'butterfly-pavilion', title: '나비의 화원', desc: '수국과 튤립 사이를 춤추는 나비 정원에서 달라진 부분을 찾아보세요.', render: renderButterflyPavilion },
+    { id: 'autumn-tea', title: '단풍 찻집 정원', desc: '붉은 단풍과 따뜻한 찻잔이 어우러진 가을 정원의 변화를 살펴보세요.', render: renderAutumnTea },
+    { id: 'biolum-dome', title: '야간 발광 온실', desc: '별빛이 내려앉은 밤의 유리 돔에서 은은하게 빛나는 차이를 찾아보세요.', render: renderBiolumDome },
   ]
 
   function renderSceneToCanvas(canvas, scene, isAltered, activeCount) {
@@ -2736,267 +2864,6 @@ window.BotanicaAudio = (() => {
   }
 
   return { SCENES, renderSceneToCanvas }
-})
-
-;
-'use strict'
-
-;(function (root, factory) {
-  if (typeof module === 'object' && module.exports) {
-    module.exports = factory()
-  } else {
-    root.BotanicaEngine = factory()
-  }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  const DEFAULT_CONFIG = {
-    defaultMode: 'normal',
-    modes: [
-      { id: 'easy', label: '쉬움', differences: 5, hints: 3, seconds: 75, missPenaltySec: 3 },
-      { id: 'normal', label: '보통', differences: 7, hints: 2, seconds: 95, missPenaltySec: 4 },
-      { id: 'hard', label: '어려움', differences: 10, hints: 1, seconds: 120, missPenaltySec: 5 },
-    ],
-  }
-
-  function createEngine(config = DEFAULT_CONFIG, scenes = []) {
-    const cfg = config && config.modes ? config : DEFAULT_CONFIG
-    let state = null
-
-    function getMode(id) {
-      return cfg.modes.find((m) => m.id === id) || cfg.modes[0]
-    }
-
-    function newGame({ sceneIndex = 0, modeId = cfg.defaultMode, timed = false, now = Date.now() } = {}) {
-      const safeIndex = scenes.length ? ((sceneIndex % scenes.length) + scenes.length) % scenes.length : 0
-      const scene = scenes[safeIndex] || { id: 'scene-0', differences: [] }
-      const mode = getMode(modeId)
-      const count = Math.min(mode.differences, scene.differences.length)
-      const activeDiffs = scene.differences.slice(0, count).map((d, idx) => ({
-        ...d,
-        index: idx,
-        found: false,
-      }))
-
-      state = {
-        sceneIndex: safeIndex,
-        sceneId: scene.id,
-        modeId: mode.id,
-        modeLabel: mode.label,
-        timed: !!timed,
-        started: false,
-        paused: false,
-        won: false,
-        lost: false,
-        differences: activeDiffs,
-        foundCount: 0,
-        totalDiffs: activeDiffs.length,
-        hintsLeft: mode.hints,
-        hintsUsed: 0,
-        clicks: 0,
-        misses: 0,
-        score: 0,
-        combo: 0,
-        bestCombo: 0,
-        elapsedMs: 0,
-        limitMs: mode.seconds * 1000,
-        missPenaltyMs: (mode.missPenaltySec || 3) * 1000,
-        lastTickAt: now,
-        hintTargetIndex: null,
-        hintUntil: 0,
-      }
-      return snapshot(now)
-    }
-
-    function advanceClock(now) {
-      if (!state || !state.started || state.paused || state.won || state.lost) {
-        if (state) state.lastTickAt = now
-        return
-      }
-      const dt = Math.max(0, now - state.lastTickAt)
-      state.elapsedMs += dt
-      state.lastTickAt = now
-      if (state.timed && state.elapsedMs >= state.limitMs) {
-        state.elapsedMs = state.limitMs
-        state.lost = true
-      }
-    }
-
-    function start(now = Date.now()) {
-      if (!state) return null
-      if (!state.started && !state.won && !state.lost) {
-        state.started = true
-        state.paused = false
-        state.lastTickAt = now
-      }
-      return snapshot(now)
-    }
-
-    function togglePause(force, now = Date.now()) {
-      if (!state || !state.started || state.won || state.lost) return snapshot(now)
-      advanceClock(now)
-      const next = typeof force === 'boolean' ? force : !state.paused
-      state.paused = next
-      state.lastTickAt = now
-      return snapshot(now)
-    }
-
-    function clickAt(x, y, now = Date.now()) {
-      if (!state || !state.started || state.paused || state.won || state.lost) {
-        return { hit: false, ignored: true, state: snapshot(now) }
-      }
-      advanceClock(now)
-      if (state.lost) return { hit: false, ignored: true, state: snapshot(now) }
-
-      state.clicks += 1
-
-      let matched = null
-      let bestDist = Infinity
-      for (const d of state.differences) {
-        if (d.found) continue
-        const dx = x - d.x
-        const dy = y - d.y
-        const dist = Math.hypot(dx, dy)
-        const hitRadius = Math.max(d.r || 38, 36)
-        if (dist <= hitRadius && dist < bestDist) {
-          bestDist = dist
-          matched = d
-        }
-      }
-
-      if (matched) {
-        matched.found = true
-        state.foundCount += 1
-        state.combo += 1
-        if (state.combo > state.bestCombo) state.bestCombo = state.combo
-        const points = Math.min(350, 120 + (state.combo - 1) * 45)
-        state.score += points
-        let bonusSec = 0
-        if (state.timed && state.combo >= 2) {
-          bonusSec = 5
-          state.limitMs += bonusSec * 1000
-        }
-        if (state.hintTargetIndex === matched.index) {
-          state.hintTargetIndex = null
-          state.hintUntil = 0
-        }
-        if (state.foundCount >= state.totalDiffs) {
-          state.won = true
-          // Accuracy & speed bonus
-          const acc = state.clicks > 0 ? state.foundCount / state.clicks : 1
-          state.score += Math.round(acc * 250)
-          if (state.timed) {
-            const remSec = Math.max(0, Math.floor((state.limitMs - state.elapsedMs) / 1000))
-            state.score += remSec * 8
-          }
-        }
-        return {
-          hit: true,
-          diff: { ...matched },
-          points,
-          bonusSec,
-          won: state.won,
-          state: snapshot(now),
-        }
-      } else {
-        state.misses += 1
-        state.combo = 0
-        let penaltySec = 0
-        if (state.timed) {
-          penaltySec = Math.round(state.missPenaltyMs / 1000)
-          state.elapsedMs = Math.min(state.limitMs, state.elapsedMs + state.missPenaltyMs)
-          if (state.elapsedMs >= state.limitMs) {
-            state.lost = true
-          }
-        }
-        return {
-          hit: false,
-          x,
-          y,
-          penaltySec,
-          lost: state.lost,
-          state: snapshot(now),
-        }
-      }
-    }
-
-    function useHint(now = Date.now()) {
-      if (!state || !state.started || state.paused || state.won || state.lost) {
-        return { ok: false, state: snapshot(now) }
-      }
-      advanceClock(now)
-      if (state.lost || state.hintsLeft <= 0) {
-        return { ok: false, state: snapshot(now) }
-      }
-      const unfound = state.differences.find((d) => !d.found)
-      if (!unfound) return { ok: false, state: snapshot(now) }
-      state.hintsLeft -= 1
-      state.hintsUsed += 1
-      state.combo = 0
-      state.hintTargetIndex = unfound.index
-      state.hintUntil = now + 4000
-      return { ok: true, diff: { ...unfound }, state: snapshot(now) }
-    }
-
-    function tick(now = Date.now()) {
-      advanceClock(now)
-      return snapshot(now)
-    }
-
-    function accuracy() {
-      if (!state || state.clicks === 0) return 100
-      return Math.round((state.foundCount / state.clicks) * 100)
-    }
-
-    function stars() {
-      if (!state || !state.won) return 0
-      const acc = accuracy()
-      if (acc >= 88 && state.hintsUsed === 0) return 3
-      if (acc >= 70) return 2
-      return 1
-    }
-
-    function snapshot(now = Date.now()) {
-      if (!state) return null
-      const remainingMs = state.timed ? Math.max(0, state.limitMs - state.elapsedMs) : 0
-      return {
-        ...state,
-        differences: state.differences.map((d) => ({ ...d })),
-        accuracy: accuracy(),
-        stars: stars(),
-        remainingMs,
-        hintActive: state.hintTargetIndex !== null && now < state.hintUntil,
-      }
-    }
-
-    return {
-      config: cfg,
-      newGame,
-      start,
-      togglePause,
-      clickAt,
-      useHint,
-      tick,
-      snapshot,
-    }
-  }
-
-  function rankRecords(records, nextRecord) {
-    const list = nextRecord ? [nextRecord, ...records] : [...records]
-    list.sort((a, b) => {
-      if (a.score !== b.score) return b.score - a.score
-      if (a.elapsedMs !== b.elapsedMs) return a.elapsedMs - b.elapsedMs
-      return b.accuracy - a.accuracy
-    })
-    const counts = {}
-    const out = []
-    for (const r of list) {
-      const key = `${r.modeId}:${r.timed ? 'rush' : 'classic'}`
-      counts[key] = (counts[key] || 0) + 1
-      if (counts[key] <= 10) out.push(r)
-    }
-    return out
-  }
-
-  return { createEngine, rankRecords, DEFAULT_CONFIG }
 })
 
 ;
@@ -3024,20 +2891,41 @@ window.BotanicaAudio = (() => {
     close: 'M6 6l12 12M18 6 6 18',
   }
 
-  function icon(name) {
-    return (
-      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' +
-      (paths[name] || '') +
-      '"/></svg>'
+  const icon = (name) =>
+    '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+    (paths[name] || '') +
+    '"/></svg>'
+
+  document.querySelectorAll('[data-icon]').forEach((el) => el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon)))
+
+  const macBridge = window.webkit?.messageHandlers?.botanicaAudio
+  if (macBridge) {
+    document.addEventListener(
+      'click',
+      (e) => {
+        if (e.target.closest('button:not(:disabled),input[type=checkbox]')) macBridge.postMessage('click')
+      },
+      true,
     )
   }
 
-  document.querySelectorAll('[data-icon]').forEach((el) => {
-    el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon))
-  })
+  const session = crypto.randomUUID?.() || Date.now() + '-' + Math.random()
+  const SCENES = window.BotanicaScenes.SCENES
+  const renderSceneToCanvas = window.BotanicaScenes.renderSceneToCanvas
+  const audio = window.BotanicaAudio
 
-  const STORAGE_KEY = 'botanica_find_v1'
-  let store = {
+  const canvasLeft = $('#canvasLeft')
+  const canvasRight = $('#canvasRight')
+  const overlayLeft = $('#overlayLeft')
+  const overlayRight = $('#overlayRight')
+  const loupeLeft = $('#loupeLeft')
+  const loupeRight = $('#loupeRight')
+  const stage = $('#stage')
+  const popup = $('#popup')
+  const modalContent = $('#content')
+
+  let cfg = null
+  let profile = {
     prefs: {
       music: true,
       sfx: true,
@@ -3051,77 +2939,27 @@ window.BotanicaAudio = (() => {
     records: [],
     cleared: {},
   }
-
-  function loadLocal() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY)
-      if (raw) {
-        const parsed = JSON.parse(raw)
-        if (parsed && typeof parsed === 'object') {
-          store.prefs = { ...store.prefs, ...(parsed.prefs || {}) }
-          store.records = Array.isArray(parsed.records) ? parsed.records : []
-          store.cleared = parsed.cleared && typeof parsed.cleared === 'object' ? parsed.cleared : {}
-        }
-      }
-    } catch {}
-  }
-
-  function saveStore() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(store))
-    } catch {}
-    if (location.protocol.startsWith('http')) {
-      fetch('/api/state', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(store),
-      }).catch(() => {})
-    }
-  }
-
-  async function hydrateFromHost() {
-    if (!location.protocol.startsWith('http')) return
-    try {
-      const res = await fetch('/api/state')
-      if (!res.ok) return
-      const remote = await res.json()
-      if (remote && typeof remote === 'object' && remote.prefs) {
-        store.prefs = { ...store.prefs, ...remote.prefs }
-        if (Array.isArray(remote.records) && remote.records.length >= store.records.length) {
-          store.records = remote.records
-        }
-        store.cleared = { ...store.cleared, ...(remote.cleared || {}) }
-        applyPrefs()
-        renderSceneDots()
-      }
-    } catch {}
-  }
-
-  loadLocal()
-
-  const SCENES = window.BotanicaScenes.SCENES
-  const renderSceneToCanvas = window.BotanicaScenes.renderSceneToCanvas
-  const cfg = window.__BOTANICA_CONFIG__ || window.BotanicaEngine.DEFAULT_CONFIG
-  const engine = window.BotanicaEngine.createEngine(cfg, SCENES)
-  const audio = window.BotanicaAudio
-
-  const canvasLeft = $('#canvasLeft')
-  const canvasRight = $('#canvasRight')
-  const overlayLeft = $('#overlayLeft')
-  const overlayRight = $('#overlayRight')
-  const loupeLeft = $('#loupeLeft')
-  const loupeRight = $('#loupeRight')
-  const stage = $('#stage')
-  const popup = $('#popup')
-  const modalContent = $('#content')
-
   let state = null
+  let received = 0
+  let busy = false
   let hoverPos = null
-  let wrongMarks = [] // {x, y, until}
+  let wrongMarks = []
   let particles = []
   let toastTimer = null
   let rewardTimer = null
   let endHandled = false
+
+  async function api(action, extra = {}) {
+    if (typeof offline === 'function') return offline(action, extra)
+    const res = await fetch('/api', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ session, action, ...extra }),
+      signal: AbortSignal.timeout(6000),
+    })
+    if (!res.ok) throw Error('server')
+    return res.json()
+  }
 
   function fmtTime(ms) {
     const s = Math.max(0, Math.floor(ms / 1000))
@@ -3133,7 +2971,7 @@ window.BotanicaAudio = (() => {
     const el = $('#message')
     el.textContent = msg
     el.style.display = 'block'
-    toastTimer = setTimeout(() => (el.style.display = 'none'), 2600)
+    toastTimer = setTimeout(() => (el.style.display = 'none'), 2500)
   }
 
   function showReward(msg) {
@@ -3145,11 +2983,15 @@ window.BotanicaAudio = (() => {
   }
 
   function applyPrefs() {
-    document.body.classList.toggle('reduced', !!store.prefs.reduced)
-    audio.setMusic(store.prefs.music)
-    audio.setSfx(store.prefs.sfx)
-    $('#loupeBtn').setAttribute('aria-pressed', String(!!store.prefs.loupe))
-    $('#loupePair').classList.toggle('hidden', !store.prefs.loupe)
+    document.body.classList.toggle('reduced', !!profile.prefs.reduced)
+    audio.setMusic(profile.prefs.music)
+    audio.setSfx(profile.prefs.sfx)
+    $('#loupeBtn').setAttribute('aria-pressed', String(!!profile.prefs.loupe))
+    $('#loupePair').classList.toggle('hidden', !profile.prefs.loupe)
+  }
+
+  function savePrefs() {
+    api('prefs', { prefs: profile.prefs }).catch(() => {})
   }
 
   function buildModeTabs() {
@@ -3163,8 +3005,8 @@ window.BotanicaAudio = (() => {
       b.onclick = () => {
         audio.unlock()
         audio.click()
-        store.prefs.modeId = m.id
-        saveStore()
+        profile.prefs.modeId = m.id
+        savePrefs()
         setupGame()
       }
       el.append(b)
@@ -3177,28 +3019,34 @@ window.BotanicaAudio = (() => {
     SCENES.forEach((sc, idx) => {
       const dot = document.createElement('span')
       if (state && state.sceneIndex === idx) dot.classList.add('active')
-      else if (store.cleared[sc.id]) dot.classList.add('cleared')
+      else if (profile.cleared?.[sc.id]) dot.classList.add('cleared')
       dot.title = sc.title
       dot.onclick = () => {
         audio.unlock()
         audio.click()
-        store.prefs.sceneIndex = idx
-        saveStore()
+        profile.prefs.sceneIndex = idx
+        savePrefs()
         setupGame()
       }
       wrap.append(dot)
     })
   }
 
-  function setupGame() {
+  function applyState(next) {
+    state = next
+    received = performance.now()
+    syncHUD()
+  }
+
+  async function setupGame() {
     endHandled = false
     wrongMarks = []
-    state = engine.newGame({
-      sceneIndex: store.prefs.sceneIndex,
-      modeId: store.prefs.modeId,
-      timed: store.prefs.timed,
-      now: Date.now(),
+    const next = await api('new', {
+      sceneIndex: profile.prefs.sceneIndex || 0,
+      mode: profile.prefs.modeId || cfg.defaultMode,
+      timed: !!profile.prefs.timed,
     })
+    applyState(next)
     const scene = SCENES[state.sceneIndex]
     renderSceneToCanvas(canvasLeft, scene, false, state.totalDiffs)
     renderSceneToCanvas(canvasRight, scene, true, state.totalDiffs)
@@ -3222,20 +3070,24 @@ window.BotanicaAudio = (() => {
     $('#pauseOverlay').classList.add('hidden')
     $('#guide').textContent = '난이도를 고르고 게임 시작을 눌러 주세요.'
     renderSceneDots()
-    syncHUD()
-    drawOverlays()
   }
 
-  function startGame() {
+  async function startGame() {
     audio.unlock()
     audio.click()
-    state = engine.start(Date.now())
+    applyState(await api('start'))
     stage.classList.remove('locked')
     $('#startOverlay').classList.add('hidden')
     $('#pauseOverlay').classList.add('hidden')
     $('#guide').textContent = '양쪽 그림을 비교해 다른 부분을 찾아보세요!'
     audio.setPaused(false)
-    syncHUD()
+  }
+
+  function liveElapsed() {
+    if (!state || !state.started) return 0
+    const running = !state.paused && !state.won && !state.lost
+    const delta = running ? Math.max(0, performance.now() - received) : 0
+    return state.elapsedMs + delta
   }
 
   function syncHUD() {
@@ -3248,89 +3100,74 @@ window.BotanicaAudio = (() => {
     $('#hintBtn').disabled = !state.started || state.paused || state.won || state.lost || state.hintsLeft <= 0
     $('#pauseBtn').disabled = !state.started || state.won || state.lost
 
-    const displayMs = state.timed ? Math.ceil(state.remainingMs / 1000) * 1000 : state.elapsedMs
-    $('#clock').textContent = fmtTime(displayMs)
+    const el = liveElapsed()
+    const rem = state.timed ? Math.max(0, state.limitMs - el) : 0
+    $('#clock').textContent = fmtTime(state.timed ? Math.ceil(rem / 1000) * 1000 : el)
+    document.body.classList.toggle('urgent', state.timed && state.started && !state.paused && !state.won && !state.lost && rem <= 15000)
 
-    const urgent = state.timed && state.started && !state.paused && !state.won && !state.lost && state.remainingMs <= 15000
-    document.body.classList.toggle('urgent', urgent)
-
-    const pct = state.timed
-      ? (state.remainingMs / Math.max(1, state.limitMs)) * 100
-      : (state.foundCount / Math.max(1, state.totalDiffs)) * 100
+    const pct = state.timed ? (rem / Math.max(1, state.limitMs)) * 100 : (state.foundCount / Math.max(1, state.totalDiffs)) * 100
     $('#fill').style.width = `${Math.max(0, Math.min(100, pct))}%`
+
+    if (state.timed && state.started && !state.paused && !state.won && !state.lost && rem <= 0 && !busy) {
+      busy = true
+      api('sync')
+        .then((s) => {
+          applyState(s)
+          if (s.lost) handleGameEnd(false)
+        })
+        .finally(() => (busy = false))
+    }
   }
 
   function spawnParticles(clientX, clientY, color = '#8ff0c2', count = 20) {
-    if (store.prefs.reduced) return
+    if (profile.prefs.reduced) return
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4
       const spd = 1.8 + Math.random() * 4.5
-      particles.push({
-        x: clientX,
-        y: clientY,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd - 1.2,
-        r: 2.5 + Math.random() * 3.5,
-        color,
-        life: 1,
-      })
+      particles.push({ x: clientX, y: clientY, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, r: 2.5 + Math.random() * 3.5, color, life: 1 })
     }
   }
 
-  function handlePaneClick(pane, ev) {
-    if (!state || !state.started || state.paused || state.won || state.lost) return
+  async function handlePaneClick(pane, ev) {
+    if (!state || !state.started || state.paused || state.won || state.lost || busy) return
     audio.unlock()
-    const rect = pane.getBoundingClientRect()
-    const x = ((ev.clientX - rect.left) / rect.width) * 1024
-    const y = ((ev.clientY - rect.top) / rect.height) * 768
+    busy = true
+    try {
+      const rect = pane.getBoundingClientRect()
+      const x = ((ev.clientX - rect.left) / rect.width) * 1024
+      const y = ((ev.clientY - rect.top) / rect.height) * 768
+      const res = await api('click', { x, y })
+      applyState(res)
+      if (res.ignored) return
 
-    const res = engine.clickAt(x, y, Date.now())
-    state = res.state
-    if (res.ignored) return
-
-    if (res.hit) {
-      audio.found(state.combo)
-      spawnParticles(ev.clientX, ev.clientY, '#ecd086', 24)
-      const bonusText = res.bonusSec ? ` · +${res.bonusSec}초` : ''
-      showReward(`+${res.points}점 (${res.diff.label})${bonusText}`)
-      $('#guide').textContent = `발견! ${res.diff.label} (${state.foundCount}/${state.totalDiffs})`
-      syncHUD()
-      if (res.won) handleGameEnd(true)
-    } else {
-      audio.miss()
-      wrongMarks.push({ x, y, until: performance.now() + 700 })
-      stage.classList.remove('shake')
-      void stage.offsetWidth
-      stage.classList.add('shake')
-      const pen = res.penaltySec ? ` (-${res.penaltySec}초)` : ''
-      toast(`여기는 같은 부분입니다${pen}`)
-      syncHUD()
-      if (res.lost) handleGameEnd(false)
+      if (res.hit) {
+        audio.found(res.combo)
+        spawnParticles(ev.clientX, ev.clientY, '#ecd086', 24)
+        const bonusText = res.bonusSec ? ` · +${res.bonusSec}초` : ''
+        showReward(`+${res.points}점 (${res.diff.label})${bonusText}`)
+        $('#guide').textContent = `발견! ${res.diff.label} (${res.foundCount}/${res.totalDiffs})`
+        if (res.won) await handleGameEnd(true)
+      } else {
+        audio.miss()
+        wrongMarks.push({ x, y, until: performance.now() + 700 })
+        stage.classList.remove('shake')
+        void stage.offsetWidth
+        stage.classList.add('shake')
+        const pen = res.penaltySec ? ` (-${res.penaltySec}초)` : ''
+        toast(`여기는 같은 부분입니다${pen}`)
+        if (res.lost) await handleGameEnd(false)
+      }
+    } finally {
+      busy = false
     }
   }
 
-  function handleGameEnd(won) {
+  async function handleGameEnd(won) {
     if (endHandled) return
     endHandled = true
     if (won) {
       audio.win()
-      const scene = SCENES[state.sceneIndex]
-      const prev = store.cleared[scene.id] || { stars: 0, bestScore: 0 }
-      store.cleared[scene.id] = {
-        stars: Math.max(prev.stars, state.stars),
-        bestScore: Math.max(prev.bestScore, state.score),
-      }
-      store.records = window.BotanicaEngine.rankRecords(store.records, {
-        sceneTitle: scene.title,
-        modeId: state.modeId,
-        modeLabel: state.modeLabel,
-        timed: state.timed,
-        score: state.score,
-        elapsedMs: state.elapsedMs,
-        accuracy: state.accuracy,
-        date: new Date().toISOString().slice(0, 10),
-      })
-      saveStore()
+      profile = await api('profile')
       renderSceneDots()
       openResultModal(true)
     } else {
@@ -3341,15 +3178,12 @@ window.BotanicaAudio = (() => {
 
   function drawOverlays() {
     const now = performance.now()
-    const epochNow = Date.now()
     wrongMarks = wrongMarks.filter((m) => m.until > now)
-
     for (const ov of [overlayLeft, overlayRight]) {
       const ctx = ov.getContext('2d')
       ctx.clearRect(0, 0, 1024, 768)
       if (!state) continue
 
-      // Found differences
       for (const d of state.differences) {
         if (!d.found) continue
         ctx.save()
@@ -3368,8 +3202,7 @@ window.BotanicaAudio = (() => {
         ctx.restore()
       }
 
-      // Active hint beacon
-      if (state.hintTargetIndex !== null && epochNow < state.hintUntil) {
+      if (state.hintActive && state.hintTargetIndex !== null) {
         const hd = state.differences[state.hintTargetIndex]
         if (hd && !hd.found) {
           const pulse = 0.5 + 0.5 * Math.sin(now / 140)
@@ -3384,32 +3217,27 @@ window.BotanicaAudio = (() => {
         }
       }
 
-      // Wrong clicks
       for (const m of wrongMarks) {
         const alpha = (m.until - now) / 700
         ctx.save()
         ctx.strokeStyle = `rgba(255, 118, 118, ${alpha})`
         ctx.lineWidth = 6
         ctx.lineCap = 'round'
-        const s = 18
         ctx.beginPath()
-        ctx.moveTo(m.x - s, m.y - s)
-        ctx.lineTo(m.x + s, m.y + s)
-        ctx.moveTo(m.x + s, m.y - s)
-        ctx.lineTo(m.x - s, m.y + s)
+        ctx.moveTo(m.x - 18, m.y - 18)
+        ctx.lineTo(m.x + 18, m.y + 18)
+        ctx.moveTo(m.x + 18, m.y - 18)
+        ctx.lineTo(m.x - 18, m.y + 18)
         ctx.stroke()
         ctx.restore()
       }
 
-      // Synchronized hover reticle
       if (hoverPos && state.started && !state.paused && !state.won && !state.lost) {
         ctx.save()
         ctx.strokeStyle = 'rgba(236, 208, 134, 0.72)'
         ctx.lineWidth = 2.2
         ctx.beginPath()
         ctx.arc(hoverPos.x, hoverPos.y, 16, 0, Math.PI * 2)
-        ctx.stroke()
-        ctx.beginPath()
         ctx.moveTo(hoverPos.x - 24, hoverPos.y)
         ctx.lineTo(hoverPos.x - 8, hoverPos.y)
         ctx.moveTo(hoverPos.x + 8, hoverPos.y)
@@ -3423,15 +3251,11 @@ window.BotanicaAudio = (() => {
       }
     }
 
-    // Update magnifying loupes
-    if (store.prefs.loupe && hoverPos && state && state.started && !state.paused) {
+    if (profile.prefs.loupe && hoverPos && state && state.started && !state.paused) {
       const srcSize = 96
       const sx = Math.max(0, Math.min(1024 - srcSize, hoverPos.x - srcSize / 2))
       const sy = Math.max(0, Math.min(768 - srcSize, hoverPos.y - srcSize / 2))
-      for (const [src, dst] of [
-        [canvasLeft, loupeLeft],
-        [canvasRight, loupeRight],
-      ]) {
+      for (const [src, dst] of [[canvasLeft, loupeLeft], [canvasRight, loupeRight]]) {
         const lctx = dst.getContext('2d')
         lctx.clearRect(0, 0, 160, 160)
         lctx.drawImage(src, sx, sy, srcSize, srcSize, 0, 0, 160, 160)
@@ -3447,7 +3271,6 @@ window.BotanicaAudio = (() => {
     }
   }
 
-  // Modal helpers
   function openModal(title, bodyHtml, onReady) {
     modalContent.innerHTML = `<div class="modal-head"><h2>${title}</h2><button class="close-btn" id="closeModalBtn" aria-label="닫기">${icon('close')}</button></div>${bodyHtml}`
     $('#closeModalBtn').onclick = () => popup.close()
@@ -3458,9 +3281,8 @@ window.BotanicaAudio = (() => {
   function openResultModal(won) {
     const scene = SCENES[state.sceneIndex]
     const starStr = won ? '★'.repeat(state.stars) + '☆'.repeat(3 - state.stars) : '☆☆☆'
-    const title = won ? '온실의 비밀을 모두 찾았습니다!' : '시간이 종료되었습니다'
     openModal(
-      title,
+      won ? '온실의 비밀을 모두 찾았습니다!' : '시간이 종료되었습니다',
       `<div class="result-summary">
         <div class="result-stars">${starStr}</div>
         <p style="margin:0;color:var(--muted)">${scene.title} · ${state.modeLabel} (${state.timed ? '시간 도전' : '클래식'})</p>
@@ -3475,44 +3297,42 @@ window.BotanicaAudio = (() => {
         </div>
       </div>`,
       () => {
-        $('#resNext').onclick = () => {
+        $('#resNext').onclick = async () => {
           popup.close()
           if (won) {
-            store.prefs.sceneIndex = (state.sceneIndex + 1) % SCENES.length
-            saveStore()
+            profile.prefs.sceneIndex = (state.sceneIndex + 1) % SCENES.length
+            savePrefs()
           }
-          setupGame()
-          startGame()
+          await setupGame()
+          await startGame()
         }
-        $('#resReplay').onclick = () => {
+        $('#resReplay').onclick = async () => {
           popup.close()
-          setupGame()
-          startGame()
+          await setupGame()
+          await startGame()
         }
       },
     )
   }
 
-  function openGallery() {
+  async function openGallery() {
     audio.click()
-    const clearedCount = Object.keys(store.cleared).length
+    profile = await api('profile')
+    const cleared = profile.cleared || {}
     const items = SCENES.map((sc, idx) => {
-      const rec = store.cleared[sc.id]
+      const rec = cleared[sc.id]
       const stars = rec ? '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) : '미발견'
-      return `<div class="gallery-item ${rec ? '' : 'locked'}" data-idx="${idx}">
-        <canvas width="1024" height="768" id="gal_${idx}"></canvas>
-        <div class="gallery-meta"><strong>${idx + 1}. ${sc.title}</strong><span>${stars}${rec ? ' · ' + rec.bestScore + '점' : ''}</span></div>
-      </div>`
+      return `<div class="gallery-item ${rec ? '' : 'locked'}" data-idx="${idx}"><canvas width="1024" height="768" id="gal_${idx}"></canvas><div class="gallery-meta"><strong>${idx + 1}. ${sc.title}</strong><span>${stars}${rec ? ' · ' + rec.bestScore + '점' : ''}</span></div></div>`
     }).join('')
-    openModal(`온실 도감 (${clearedCount} / ${SCENES.length})`, `<div class="gallery-grid">${items}</div>`, () => {
+    openModal(`온실 도감 (${Object.keys(cleared).length} / ${SCENES.length})`, `<div class="gallery-grid">${items}</div>`, () => {
       SCENES.forEach((sc, idx) => {
         const c = $(`#gal_${idx}`)
         if (c) renderSceneToCanvas(c, sc, false, 0)
       })
       modalContent.querySelectorAll('.gallery-item').forEach((el) => {
         el.onclick = () => {
-          store.prefs.sceneIndex = Number(el.dataset.idx)
-          saveStore()
+          profile.prefs.sceneIndex = Number(el.dataset.idx)
+          savePrefs()
           popup.close()
           setupGame()
         }
@@ -3520,21 +3340,14 @@ window.BotanicaAudio = (() => {
     })
   }
 
-  function openRecords() {
+  async function openRecords() {
     audio.click()
-    const rows = store.records.length
-      ? store.records
-          .slice(0, 15)
-          .map(
-            (r, i) =>
-              `<tr><td>${i + 1}</td><td>${r.sceneTitle}</td><td>${r.modeLabel} · ${r.timed ? '시간' : '클래식'}</td><td><strong>${r.score}</strong></td><td>${fmtTime(r.elapsedMs)}</td><td>${r.accuracy}%</td></tr>`,
-          )
-          .join('')
+    profile = await api('profile')
+    const recs = profile.records || []
+    const rows = recs.length
+      ? recs.slice(0, 15).map((r, i) => `<tr><td>${i + 1}</td><td>${r.sceneTitle}</td><td>${r.modeLabel} · ${r.timed ? '시간' : '클래식'}</td><td><strong>${r.score}</strong></td><td>${fmtTime(r.elapsedMs)}</td><td>${r.accuracy}%</td></tr>`).join('')
       : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">아직 기록이 없습니다. 첫 장면을 완료해 보세요!</td></tr>`
-    openModal(
-      '최고 기록',
-      `<table class="records-table"><thead><tr><th>#</th><th>장면</th><th>모드</th><th>점수</th><th>시간</th><th>정확도</th></tr></thead><tbody>${rows}</tbody></table>`,
-    )
+    openModal('최고 기록', `<table class="records-table"><thead><tr><th>#</th><th>장면</th><th>모드</th><th>점수</th><th>시간</th><th>정확도</th></tr></thead><tbody>${rows}</tbody></table>`)
   }
 
   function openSettings() {
@@ -3542,128 +3355,108 @@ window.BotanicaAudio = (() => {
     openModal(
       '환경 설정',
       `<div>
-        <div class="setting-row"><label><strong>배경 음악</strong><small>온실 하프 앰비언트 배경음</small></label><input type="checkbox" id="optMusic" ${store.prefs.music ? 'checked' : ''}></div>
-        <div class="setting-row"><label><strong>효과음</strong><small>발견, 힌트, 클릭 효과음</small></label><input type="checkbox" id="optSfx" ${store.prefs.sfx ? 'checked' : ''}></div>
-        <div class="setting-row"><label><strong>동기화 돋보기</strong><small>마우스 위치를 양쪽 화면에서 확대 비교</small></label><input type="checkbox" id="optLoupe" ${store.prefs.loupe ? 'checked' : ''}></div>
-        <div class="setting-row"><label><strong>자동 일시정지</strong><small>창을 벗어나면 자동으로 일시정지</small></label><input type="checkbox" id="optAutoPause" ${store.prefs.autoPause ? 'checked' : ''}></div>
-        <div class="setting-row"><label><strong>모션 줄이기</strong><small>입자 효과와 흔들림 애니메이션 최소화</small></label><input type="checkbox" id="optReduced" ${store.prefs.reduced ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>배경 음악</strong><small>온실 하프 앰비언트 배경음</small></label><input type="checkbox" id="optMusic" ${profile.prefs.music ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>효과음</strong><small>발견, 힌트, 클릭 효과음</small></label><input type="checkbox" id="optSfx" ${profile.prefs.sfx ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>동기화 돋보기</strong><small>마우스 위치를 양쪽 화면에서 확대 비교</small></label><input type="checkbox" id="optLoupe" ${profile.prefs.loupe ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>자동 일시정지</strong><small>창을 벗어나면 자동으로 일시정지</small></label><input type="checkbox" id="optAutoPause" ${profile.prefs.autoPause ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>모션 줄이기</strong><small>입자 효과와 흔들림 애니메이션 최소화</small></label><input type="checkbox" id="optReduced" ${profile.prefs.reduced ? 'checked' : ''}></div>
       </div>`,
       () => {
-        $('#optMusic').onchange = (e) => {
-          store.prefs.music = e.target.checked
-          applyPrefs()
-          saveStore()
+        const bind = (id, key) => {
+          $(id).onchange = (e) => {
+            profile.prefs[key] = e.target.checked
+            applyPrefs()
+            savePrefs()
+          }
         }
-        $('#optSfx').onchange = (e) => {
-          store.prefs.sfx = e.target.checked
-          applyPrefs()
-          saveStore()
-        }
-        $('#optLoupe').onchange = (e) => {
-          store.prefs.loupe = e.target.checked
-          applyPrefs()
-          saveStore()
-        }
-        $('#optAutoPause').onchange = (e) => {
-          store.prefs.autoPause = e.target.checked
-          saveStore()
-        }
-        $('#optReduced').onchange = (e) => {
-          store.prefs.reduced = e.target.checked
-          applyPrefs()
-          saveStore()
-        }
+        bind('#optMusic', 'music')
+        bind('#optSfx', 'sfx')
+        bind('#optLoupe', 'loupe')
+        bind('#optAutoPause', 'autoPause')
+        bind('#optReduced', 'reduced')
       },
     )
   }
 
-  // Event bindings
   for (const pane of [$('#paneLeft'), $('#paneRight')]) {
     pane.addEventListener('pointermove', (ev) => {
       const rect = pane.getBoundingClientRect()
-      hoverPos = {
-        x: ((ev.clientX - rect.left) / rect.width) * 1024,
-        y: ((ev.clientY - rect.top) / rect.height) * 768,
-      }
+      hoverPos = { x: ((ev.clientX - rect.left) / rect.width) * 1024, y: ((ev.clientY - rect.top) / rect.height) * 768 }
     })
-    pane.addEventListener('pointerleave', () => {
-      hoverPos = null
-    })
+    pane.addEventListener('pointerleave', () => (hoverPos = null))
     pane.addEventListener('click', (ev) => handlePaneClick(pane, ev))
   }
 
   $('#startBtn').onclick = startGame
-  $('#resumeBtn').onclick = () => {
+  $('#resumeBtn').onclick = async () => {
     audio.click()
-    state = engine.togglePause(false, Date.now())
+    applyState(await api('resume'))
     $('#pauseOverlay').classList.add('hidden')
     stage.classList.remove('locked')
     audio.setPaused(false)
-    syncHUD()
   }
-  $('#restartFromPause').onclick = () => {
+  $('#restartFromPause').onclick = async () => {
     audio.click()
-    setupGame()
-    startGame()
+    await setupGame()
+    await startGame()
   }
-  $('#resetBtn').onclick = () => {
+  $('#resetBtn').onclick = async () => {
     audio.unlock()
     audio.click()
-    setupGame()
-    startGame()
+    await setupGame()
+    await startGame()
   }
-  $('#hintBtn').onclick = () => {
+  $('#hintBtn').onclick = async () => {
     audio.unlock()
-    const res = engine.useHint(Date.now())
-    state = res.state
-    if (res.ok) {
+    const res = await api('hint')
+    applyState(res)
+    if (res.hintOk) {
       audio.hint()
-      toast(`힌트: ${res.diff.label}`)
-      syncHUD()
+      toast(`힌트: ${res.hintDiff.label}`)
     }
   }
-  $('#pauseBtn').onclick = () => {
+  $('#pauseBtn').onclick = async () => {
     if (!state || !state.started || state.won || state.lost) return
     audio.click()
-    state = engine.togglePause(undefined, Date.now())
-    $('#pauseOverlay').classList.toggle('hidden', !state.paused)
-    stage.classList.toggle('locked', state.paused)
-    audio.setPaused(state.paused)
-    syncHUD()
+    const res = await api(state.paused ? 'resume' : 'pause')
+    applyState(res)
+    $('#pauseOverlay').classList.toggle('hidden', !res.paused)
+    stage.classList.toggle('locked', res.paused)
+    audio.setPaused(res.paused)
   }
   $('#classic').onclick = () => {
     audio.unlock()
     audio.click()
-    store.prefs.timed = false
-    saveStore()
+    profile.prefs.timed = false
+    savePrefs()
     setupGame()
   }
   $('#rush').onclick = () => {
     audio.unlock()
     audio.click()
-    store.prefs.timed = true
-    saveStore()
+    profile.prefs.timed = true
+    savePrefs()
     setupGame()
   }
   $('#prevScene').onclick = () => {
     audio.unlock()
     audio.click()
-    store.prefs.sceneIndex = (store.prefs.sceneIndex - 1 + SCENES.length) % SCENES.length
-    saveStore()
+    profile.prefs.sceneIndex = (profile.prefs.sceneIndex - 1 + SCENES.length) % SCENES.length
+    savePrefs()
     setupGame()
   }
   $('#nextScene').onclick = () => {
     audio.unlock()
     audio.click()
-    store.prefs.sceneIndex = (store.prefs.sceneIndex + 1) % SCENES.length
-    saveStore()
+    profile.prefs.sceneIndex = (profile.prefs.sceneIndex + 1) % SCENES.length
+    savePrefs()
     setupGame()
   }
   $('#loupeBtn').onclick = () => {
     audio.click()
-    store.prefs.loupe = !store.prefs.loupe
+    profile.prefs.loupe = !profile.prefs.loupe
     applyPrefs()
-    saveStore()
+    savePrefs()
   }
   $('#galleryBtn').onclick = openGallery
   $('#recordsBtn').onclick = openRecords
@@ -3673,24 +3466,19 @@ window.BotanicaAudio = (() => {
     if (e.key === 'Escape') {
       if (popup.open) popup.close()
       else $('#pauseBtn').click()
-    } else if (!popup.open && (e.key === 'h' || e.key === 'H')) {
-      $('#hintBtn').click()
-    } else if (!popup.open && (e.key === 'm' || e.key === 'M')) {
-      $('#loupeBtn').click()
-    }
+    } else if (!popup.open && (e.key === 'h' || e.key === 'H')) $('#hintBtn').click()
+    else if (!popup.open && (e.key === 'm' || e.key === 'M')) $('#loupeBtn').click()
   })
 
-  window.addEventListener('blur', () => {
-    if (store.prefs.autoPause && state && state.started && !state.paused && !state.won && !state.lost) {
-      state = engine.togglePause(true, Date.now())
+  window.addEventListener('blur', async () => {
+    if (profile.prefs.autoPause && state && state.started && !state.paused && !state.won && !state.lost) {
+      applyState(await api('pause'))
       $('#pauseOverlay').classList.remove('hidden')
       stage.classList.add('locked')
       audio.setPaused(true)
-      syncHUD()
     }
   })
 
-  // Ambient firefly particles + FX loop
   const ambCanvas = $('#ambient')
   const fxCanvas = $('#fx')
   const fireflies = Array.from({ length: 34 }, () => ({
@@ -3714,32 +3502,22 @@ window.BotanicaAudio = (() => {
   resizeFull()
 
   function loop() {
-    if (state && state.started && !state.paused && !state.won && !state.lost) {
-      state = engine.tick(Date.now())
-      syncHUD()
-      if (state.lost) handleGameEnd(false)
-    }
+    syncHUD()
     drawOverlays()
-
-    // Ambient fireflies
     const actx = ambCanvas.getContext('2d')
-    const W = window.innerWidth
-    const H = window.innerHeight
+    const W = window.innerWidth, H = window.innerHeight
     actx.clearRect(0, 0, W, H)
-    if (!store.prefs.reduced) {
+    if (!profile.prefs.reduced) {
       for (const f of fireflies) {
         f.x = (f.x + f.vx + 1) % 1
         f.y = (f.y + f.vy + 1) % 1
         f.phase += 0.025
-        const a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(f.phase))
-        actx.fillStyle = `rgba(236, 212, 134, ${a})`
+        actx.fillStyle = `rgba(236, 212, 134, ${0.25 + 0.5 * (0.5 + 0.5 * Math.sin(f.phase))})`
         actx.beginPath()
         actx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2)
         actx.fill()
       }
     }
-
-    // FX particles
     const fctx = fxCanvas.getContext('2d')
     fctx.clearRect(0, 0, W, H)
     particles = particles.filter((p) => p.life > 0.02)
@@ -3755,15 +3533,20 @@ window.BotanicaAudio = (() => {
       fctx.fill()
     }
     fctx.globalAlpha = 1
-
     requestAnimationFrame(loop)
   }
 
-  buildModeTabs()
-  applyPrefs()
-  setupGame()
-  hydrateFromHost()
-  requestAnimationFrame(loop)
+  ;(async () => {
+    cfg = await api('config')
+    const p = await api('profile')
+    if (p && p.prefs) {
+      profile = { prefs: { ...profile.prefs, ...p.prefs }, records: p.records || [], cleared: p.cleared || {} }
+    }
+    buildModeTabs()
+    applyPrefs()
+    await setupGame()
+    requestAnimationFrame(loop)
+  })()
 })()
 
 </script>

@@ -1,12 +1,38 @@
 #import <Cocoa/Cocoa.h>
 #import <WebKit/WebKit.h>
 
-@interface BotanicaApp : NSObject <NSApplicationDelegate, WKNavigationDelegate>
+@interface BotanicaApp : NSObject <NSApplicationDelegate, WKNavigationDelegate, WKScriptMessageHandler>
 @property(strong) NSWindow *window;
 @property(strong) WKWebView *webView;
+@property(strong) NSSound *tap;
+@property BOOL soundAllowed;
 @end
 
 @implementation BotanicaApp
+- (void)userContentController:(WKUserContentController *)controller didReceiveScriptMessage:(WKScriptMessage *)message {
+    if (!message.frameInfo.mainFrame || ![message.body isKindOfClass:NSString.class]) return;
+    NSString *action = message.body;
+    if ([action isEqualToString:@"click"] && self.soundAllowed && NSApp.active) {
+        [self.tap stop];
+        [self.tap play];
+    } else if ([action isEqualToString:@"effectsOn"]) {
+        self.soundAllowed = YES;
+        [NSUserDefaults.standardUserDefaults setBool:NO forKey:@"BotanicaClickOff"];
+    } else if ([action isEqualToString:@"effectsOff"]) {
+        self.soundAllowed = NO;
+        [NSUserDefaults.standardUserDefaults setBool:YES forKey:@"BotanicaClickOff"];
+    }
+}
+
+- (WKWebViewConfiguration *)webConfiguration {
+    self.soundAllowed = ![NSUserDefaults.standardUserDefaults boolForKey:@"BotanicaClickOff"];
+    self.tap = [NSSound soundNamed:@"Pop"];
+    self.tap.volume = 0.25;
+    WKWebViewConfiguration *config = [WKWebViewConfiguration new];
+    [config.userContentController addScriptMessageHandler:self name:@"botanicaAudio"];
+    return config;
+}
+
 - (void)applicationDidFinishLaunching:(NSNotification *)notification {
     NSMenu *bar = [NSMenu new];
     NSMenuItem *item = [bar addItemWithTitle:@"" action:nil keyEquivalent:@""];
@@ -40,8 +66,7 @@
     self.window.contentMinSize = NSMakeSize(760, 560);
     self.window.releasedWhenClosed = NO;
 
-    WKWebViewConfiguration *config = [WKWebViewConfiguration new];
-    self.webView = [[WKWebView alloc] initWithFrame:rect configuration:config];
+    self.webView = [[WKWebView alloc] initWithFrame:rect configuration:[self webConfiguration]];
     self.webView.navigationDelegate = self;
     self.window.contentView = self.webView;
     [self.window center];
