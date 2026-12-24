@@ -1,5 +1,7 @@
 # Botanica Find · 비밀의 온실
 
+[Excel 기술명세서](docs/TECHNICAL_SPEC.xlsx)에서 실행 구조, 게임 규칙, 8개 장면, 설정 및 API, 저장 방식과 빌드·검증 방법을 확인할 수 있습니다.
+
 빅토리아 양식 식물 온실과 자연의 정원을 테마로 한 크로스플랫폼 **틀린그림찾기** 게임입니다.
 macOS, Windows, 웹 브라우저 모두 **100% 동일한 HTML5 Canvas 엔진과 동일한 UI, 동일한 Web Audio 사운드스케이프**로 실행됩니다.
 
