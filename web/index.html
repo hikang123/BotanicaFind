@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanica Find · 비밀의 온실</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="audio.js"></script>
+<script defer src="scenes.js"></script>
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<canvas id="ambient" aria-hidden="true"></canvas>
+
+<header>
+  <div class="brand">
+    <img src="logo.svg" alt="">
+    <div class="brand-text">
+      <span class="brand-title">Botanica Find</span>
+      <span class="brand-sub">비밀의 온실</span>
+    </div>
+  </div>
+  <div id="variants" role="tablist" aria-label="게임 모드">
+    <button id="classic" data-icon="leaf" aria-pressed="true">클래식</button>
+    <button id="rush" data-icon="bolt" aria-pressed="false">시간 도전</button>
+  </div>
+  <nav>
+    <button id="galleryBtn" data-icon="book">도감</button>
+    <button id="recordsBtn" data-icon="cup">기록</button>
+    <i></i>
+    <button id="loupeBtn" title="돋보기 (M)" aria-label="돋보기 전환" data-icon="search" aria-pressed="true"></button>
+    <button id="settingsBtn" title="설정" aria-label="설정" data-icon="gear"></button>
+  </nav>
+</header>
+
+<main>
+  <aside class="side">
+    <div class="scene-card">
+      <div class="scene-badge" id="sceneNumber">SCENE 01 / 08</div>
+      <h1 id="sceneTitle">유리 온실의 아침</h1>
+      <p id="sceneDesc">아침 햇살이 스며드는 빅토리아 양식 온실에서 미세한 변화를 찾아보세요.</p>
+      <div class="scene-nav">
+        <button id="prevScene" title="이전 장면" aria-label="이전 장면" data-icon="chevLeft"></button>
+        <span id="sceneDots" class="dots" aria-hidden="true"></span>
+        <button id="nextScene" title="다음 장면" aria-label="다음 장면" data-icon="chevRight"></button>
+      </div>
+    </div>
+
+    <div id="modes" class="tabs" aria-label="난이도"></div>
+
+    <div id="meter">
+      <div class="readout">
+        <span data-icon="star"><strong id="score">0</strong> 점</span>
+        <span id="chain">콤보 ×0</span>
+      </div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="stats">
+      <div><span data-icon="time">시간</span><b id="clock">00:00</b></div>
+      <div><span data-icon="target">발견</span><b id="foundCount">0 / 7</b></div>
+      <div><span data-icon="check">정확도</span><b id="accuracy">100%</b></div>
+    </div>
+
+    <div class="actions">
+      <button id="resetBtn" data-icon="reset">다시 시작</button>
+      <button id="hintBtn" data-icon="eye">힌트 <em id="hintsLeft">2</em></button>
+      <button id="pauseBtn" title="일시정지 (Esc)" aria-label="일시정지" data-icon="pause"></button>
+    </div>
+
+    <p id="guide" class="guide" aria-live="polite">난이도를 고르고 게임 시작을 눌러 주세요.</p>
+  </aside>
+
+  <section class="stage-wrap" aria-label="틀린그림찾기 보드">
+    <div class="stage-header">
+      <span class="pane-label left-label">원본 · ORIGINAL</span>
+      <span class="pane-tip">양쪽 그림 중 다른 곳을 클릭하세요</span>
+      <span class="pane-label right-label">변화 · ALTERED</span>
+    </div>
+
+    <div id="stage" class="stage">
+      <div class="canvas-pane" id="paneLeft">
+        <canvas id="canvasLeft" width="1024" height="768"></canvas>
+        <canvas id="overlayLeft" width="1024" height="768"></canvas>
+      </div>
+      <div class="canvas-pane" id="paneRight">
+        <canvas id="canvasRight" width="1024" height="768"></canvas>
+        <canvas id="overlayRight" width="1024" height="768"></canvas>
+      </div>
+
+      <div id="startOverlay" class="overlay-card">
+        <div class="overlay-kicker">✦ BOTANICA FIND ✦</div>
+        <div class="overlay-title" id="overlaySceneTitle">유리 온실의 아침</div>
+        <button id="startBtn" class="primary-cta" data-icon="play">게임 시작</button>
+        <div class="overlay-meta" id="overlayMeta">보통 · 7곳 찾기 · 힌트 2회</div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay-card hidden">
+        <div class="overlay-kicker">일시정지</div>
+        <div class="overlay-title">잠시 쉬어가는 온실</div>
+        <div class="overlay-actions">
+          <button id="resumeBtn" class="primary-cta" data-icon="play">계속하기</button>
+          <button id="restartFromPause" class="ghost-btn" data-icon="reset">처음부터</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loupePair" class="loupe-pair hidden" aria-hidden="true">
+      <div class="loupe-box">
+        <canvas id="loupeLeft" width="160" height="160"></canvas>
+        <span>원본</span>
+      </div>
+      <div class="loupe-box">
+        <canvas id="loupeRight" width="160" height="160"></canvas>
+        <span>변화</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="popup"><div id="content"></div></dialog>
+<div id="reward" role="status"></div>
+<div id="message" role="status"></div>
+</body>
+</html>

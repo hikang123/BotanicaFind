@@ -1,0 +1,3771 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanica Find · 비밀의 온실</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iOCIgeTE9IjYiIHgyPSI1NiIgeTI9IjU4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE5NGQzYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTFmMTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIxNCIgeTE9IjE0IiB4Mj0iNTIiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmN2RmOWQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNkOGFhNTQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWM3MjJjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZWFmIiB4MT0iMjAiIHkxPSIxOCIgeDI9IjM4IiB5Mj0iMzgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGZmMGMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJkYTU3NiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4IiByeD0iMTYiIGZpbGw9InVybCgjYmcpIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgPGNpcmNsZSBjeD0iMjkiIGN5PSIyOCIgcj0iMTQuNSIgZmlsbD0iIzBkMmMyMiIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjMuMiIvPgogIDxwYXRoIGQ9Ik0yMiAzNCBDMjIgMjQsIDI5IDE5LCAzNiAyMSBDMzUgMjksIDMwIDM1LCAyMiAzNCBaIiBmaWxsPSJ1cmwoI2xlYWYpIi8+CiAgPHBhdGggZD0iTTIyIDM0IFEyOCAyOCAzNCAyMiIgc3Ryb2tlPSIjMGQyYzIyIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM5LjUgMzkgTDUxIDUwLjUiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjIyIiByPSIyLjIiIGZpbGw9IiNmN2RmOWQiIG9wYWNpdHk9IjAuODUiLz4KPC9zdmc+Cg==">
+<style>
+:root {
+  color-scheme: dark;
+  --bg-deep: #061410;
+  --bg-mid: #0c241d;
+  --glass: rgba(12, 34, 27, 0.78);
+  --glass-strong: rgba(9, 27, 21, 0.92);
+  --line: rgba(226, 206, 148, 0.2);
+  --line-bright: rgba(238, 207, 134, 0.45);
+  --gold: #ecd086;
+  --gold-deep: #c59843;
+  --mint: #8ff0c2;
+  --emerald: #2ea877;
+  --danger: #ff7c7c;
+  --text: #f3faf6;
+  --muted: #a6c4b6;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at 18% 12%, #133b2e 0%, #071913 55%, #040d0a 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.reduced *,
+body.reduced *::before,
+body.reduced *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+#ambient,
+#fx {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#ambient {
+  z-index: -1;
+}
+
+#fx {
+  z-index: 20;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.2s ease,
+    transform 0.16s ease;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+header {
+  max-width: 1440px;
+  width: 94%;
+  height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font: 700 22px/1.1 'Georgia', 'Times New Roman', serif;
+  letter-spacing: -0.3px;
+  color: #f9f3df;
+}
+
+.brand-sub {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--gold);
+  opacity: 0.88;
+}
+
+#variants {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  background: rgba(8, 25, 20, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+#variants button {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#variants button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #8ff0c2 0%, #ecd086 100%);
+  color: #082017;
+  box-shadow: 0 4px 16px rgba(143, 240, 194, 0.25);
+}
+
+#variants button:hover:not([aria-pressed='true']) {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+nav button {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+nav button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+nav button[aria-pressed='true'] {
+  background: rgba(143, 240, 194, 0.16);
+  border-color: rgba(143, 240, 194, 0.38);
+  color: var(--mint);
+}
+
+nav i {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+  margin: 0 2px;
+}
+
+#recordsBtn svg {
+  color: var(--gold);
+}
+
+main {
+  max-width: 1440px;
+  width: 94%;
+  margin: 20px auto 28px;
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.scene-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px 18px 16px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+.scene-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.scene-card h1 {
+  margin: 0 0 8px;
+  font-size: 23px;
+  line-height: 1.25;
+  color: #f9f6ea;
+}
+
+.scene-card p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.scene-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scene-nav button {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+}
+
+.scene-nav button:hover {
+  background: rgba(236, 208, 134, 0.16);
+  border-color: var(--line-bright);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 0.2s, background 0.2s;
+  cursor: pointer;
+}
+
+.dots span.active {
+  width: 20px;
+  background: var(--gold);
+}
+
+.dots span.cleared {
+  background: var(--mint);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tabs button {
+  height: 40px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.tabs button[aria-pressed='true'] {
+  background: linear-gradient(135deg, #8ff0c2 0%, #ecd086 100%);
+  color: #072017;
+  border-color: transparent;
+  box-shadow: 0 6px 18px rgba(143, 240, 194, 0.22);
+}
+
+#meter {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 13px 15px;
+}
+
+.readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.readout span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.readout svg {
+  color: var(--gold);
+}
+
+#score {
+  font-size: 18px;
+  color: #fff6dc;
+}
+
+#chain {
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.track {
+  height: 7px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+#fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--emerald), var(--mint), var(--gold));
+  transition: width 0.2s ease;
+}
+
+body.urgent #fill {
+  background: linear-gradient(90deg, #ff5e5e, #ffb36b);
+}
+
+body.urgent #clock {
+  color: var(--danger);
+  animation: pulseUrgent 0.8s infinite alternate;
+}
+
+@keyframes pulseUrgent {
+  from { opacity: 1; }
+  to { opacity: 0.5; }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 8px;
+  text-align: center;
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.stats > div:not(:last-child) {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats span svg {
+  width: 14px;
+  height: 14px;
+  color: var(--gold);
+}
+
+.stats b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 46px;
+  gap: 8px;
+}
+
+.actions button {
+  height: 44px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--glass);
+  border: 1px solid var(--line);
+}
+
+.actions button:hover:not(:disabled) {
+  background: rgba(236, 208, 134, 0.14);
+  border-color: var(--line-bright);
+}
+
+#resetBtn {
+  background: rgba(143, 240, 194, 0.14);
+  border-color: rgba(143, 240, 194, 0.34);
+  color: #e6fff2;
+}
+
+#hintBtn em {
+  font-style: normal;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: rgba(236, 208, 134, 0.22);
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.guide {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(8, 25, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Stage Area */
+.stage-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+}
+
+.pane-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  background: rgba(12, 34, 27, 0.72);
+  border: 1px solid var(--line);
+  padding: 5px 12px;
+  border-radius: 99px;
+}
+
+.pane-tip {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 22px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+}
+
+.stage.shake {
+  animation: stageShake 0.28s ease;
+}
+
+@keyframes stageShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.canvas-pane {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #081813;
+  border: 1px solid rgba(236, 208, 134, 0.24);
+  cursor: crosshair;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.canvas-pane canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.canvas-pane canvas:last-child {
+  pointer-events: none;
+}
+
+.stage.locked .canvas-pane canvas:first-child {
+  filter: blur(8px) brightness(0.65);
+  transition: filter 0.3s ease;
+}
+
+/* Overlays */
+.overlay-card {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  min-width: min(360px, 86%);
+  padding: 28px 32px;
+  border-radius: 24px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line-bright);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.overlay-card.hidden {
+  display: none;
+}
+
+.overlay-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--gold);
+}
+
+.overlay-title {
+  font: 700 22px/1.25 'Georgia', serif;
+  color: #fbf7eb;
+}
+
+.primary-cta {
+  height: 52px;
+  padding: 0 34px;
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #062016;
+  background: linear-gradient(135deg, #8ff0c2 0%, #ecd086 100%);
+  box-shadow: 0 10px 28px rgba(143, 240, 194, 0.28);
+}
+
+.primary-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 32px rgba(236, 208, 134, 0.35);
+}
+
+.ghost-btn {
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 99px;
+  border: 1px solid var(--line-bright);
+  background: rgba(255, 255, 255, 0.06);
+  font-weight: 600;
+}
+
+.overlay-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.overlay-meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Synchronized Loupe */
+.loupe-pair {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  align-items: center;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  align-self: center;
+}
+
+.loupe-pair.hidden {
+  display: none;
+}
+
+.loupe-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.loupe-box canvas {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  background: #071913;
+}
+
+.loupe-box span {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.8px;
+}
+
+/* Dialog / Modals */
+dialog {
+  padding: 0;
+  border: none;
+  border-radius: 24px;
+  background: #0c221b;
+  color: var(--text);
+  border: 1px solid var(--line-bright);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+  max-width: min(760px, 92vw);
+  width: 100%;
+  max-height: 86vh;
+  overflow: hidden;
+}
+
+dialog::backdrop {
+  background: rgba(3, 12, 9, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+#content {
+  padding: 24px 26px;
+  overflow-y: auto;
+  max-height: 86vh;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #f9f3df;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s;
+}
+
+.gallery-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.gallery-item canvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: block;
+}
+
+.gallery-item.locked canvas {
+  filter: grayscale(0.85) brightness(0.45);
+}
+
+.gallery-meta {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gallery-meta strong {
+  font-size: 13px;
+}
+
+.gallery-meta span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.records-table th,
+.records-table td {
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.records-table th {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.setting-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.setting-row small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.setting-row input[type='checkbox'] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--emerald);
+  cursor: pointer;
+}
+
+.result-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.result-stars {
+  font-size: 34px;
+  letter-spacing: 6px;
+  color: var(--gold);
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.result-box {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.result-box span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.result-box b {
+  font-size: 20px;
+  color: #fff6dc;
+}
+
+/* Toasts */
+#reward,
+#message {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+  display: none;
+  z-index: 30;
+}
+
+#reward {
+  top: 90px;
+  background: linear-gradient(135deg, #8ff0c2, #ecd086);
+  color: #072017;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+#message {
+  bottom: 24px;
+  background: var(--glass-strong);
+  border: 1px solid var(--line-bright);
+  color: var(--text);
+}
+
+@media (max-width: 1020px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+<canvas id="ambient" aria-hidden="true"></canvas>
+
+<header>
+  <div class="brand">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iOCIgeTE9IjYiIHgyPSI1NiIgeTI9IjU4IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzE5NGQzYiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwOTFmMTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIxNCIgeTE9IjE0IiB4Mj0iNTIiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmN2RmOWQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNkOGFhNTQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWM3MjJjIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsZWFmIiB4MT0iMjAiIHkxPSIxOCIgeDI9IjM4IiB5Mj0iMzgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGZmMGMyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzJkYTU3NiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3QgeD0iMyIgeT0iMyIgd2lkdGg9IjU4IiBoZWlnaHQ9IjU4IiByeD0iMTYiIGZpbGw9InVybCgjYmcpIiBzdHJva2U9InVybCgjZ29sZCkiIHN0cm9rZS13aWR0aD0iMi4yIi8+CiAgPGNpcmNsZSBjeD0iMjkiIGN5PSIyOCIgcj0iMTQuNSIgZmlsbD0iIzBkMmMyMiIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2Utd2lkdGg9IjMuMiIvPgogIDxwYXRoIGQ9Ik0yMiAzNCBDMjIgMjQsIDI5IDE5LCAzNiAyMSBDMzUgMjksIDMwIDM1LCAyMiAzNCBaIiBmaWxsPSJ1cmwoI2xlYWYpIi8+CiAgPHBhdGggZD0iTTIyIDM0IFEyOCAyOCAzNCAyMiIgc3Ryb2tlPSIjMGQyYzIyIiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM5LjUgMzkgTDUxIDUwLjUiIHN0cm9rZT0idXJsKCNnb2xkKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyMyIgY3k9IjIyIiByPSIyLjIiIGZpbGw9IiNmN2RmOWQiIG9wYWNpdHk9IjAuODUiLz4KPC9zdmc+Cg==" alt="">
+    <div class="brand-text">
+      <span class="brand-title">Botanica Find</span>
+      <span class="brand-sub">비밀의 온실</span>
+    </div>
+  </div>
+  <div id="variants" role="tablist" aria-label="게임 모드">
+    <button id="classic" data-icon="leaf" aria-pressed="true">클래식</button>
+    <button id="rush" data-icon="bolt" aria-pressed="false">시간 도전</button>
+  </div>
+  <nav>
+    <button id="galleryBtn" data-icon="book">도감</button>
+    <button id="recordsBtn" data-icon="cup">기록</button>
+    <i></i>
+    <button id="loupeBtn" title="돋보기 (M)" aria-label="돋보기 전환" data-icon="search" aria-pressed="true"></button>
+    <button id="settingsBtn" title="설정" aria-label="설정" data-icon="gear"></button>
+  </nav>
+</header>
+
+<main>
+  <aside class="side">
+    <div class="scene-card">
+      <div class="scene-badge" id="sceneNumber">SCENE 01 / 08</div>
+      <h1 id="sceneTitle">유리 온실의 아침</h1>
+      <p id="sceneDesc">아침 햇살이 스며드는 빅토리아 양식 온실에서 미세한 변화를 찾아보세요.</p>
+      <div class="scene-nav">
+        <button id="prevScene" title="이전 장면" aria-label="이전 장면" data-icon="chevLeft"></button>
+        <span id="sceneDots" class="dots" aria-hidden="true"></span>
+        <button id="nextScene" title="다음 장면" aria-label="다음 장면" data-icon="chevRight"></button>
+      </div>
+    </div>
+
+    <div id="modes" class="tabs" aria-label="난이도"></div>
+
+    <div id="meter">
+      <div class="readout">
+        <span data-icon="star"><strong id="score">0</strong> 점</span>
+        <span id="chain">콤보 ×0</span>
+      </div>
+      <div class="track"><i id="fill"></i></div>
+    </div>
+
+    <div class="stats">
+      <div><span data-icon="time">시간</span><b id="clock">00:00</b></div>
+      <div><span data-icon="target">발견</span><b id="foundCount">0 / 7</b></div>
+      <div><span data-icon="check">정확도</span><b id="accuracy">100%</b></div>
+    </div>
+
+    <div class="actions">
+      <button id="resetBtn" data-icon="reset">다시 시작</button>
+      <button id="hintBtn" data-icon="eye">힌트 <em id="hintsLeft">2</em></button>
+      <button id="pauseBtn" title="일시정지 (Esc)" aria-label="일시정지" data-icon="pause"></button>
+    </div>
+
+    <p id="guide" class="guide" aria-live="polite">난이도를 고르고 게임 시작을 눌러 주세요.</p>
+  </aside>
+
+  <section class="stage-wrap" aria-label="틀린그림찾기 보드">
+    <div class="stage-header">
+      <span class="pane-label left-label">원본 · ORIGINAL</span>
+      <span class="pane-tip">양쪽 그림 중 다른 곳을 클릭하세요</span>
+      <span class="pane-label right-label">변화 · ALTERED</span>
+    </div>
+
+    <div id="stage" class="stage">
+      <div class="canvas-pane" id="paneLeft">
+        <canvas id="canvasLeft" width="1024" height="768"></canvas>
+        <canvas id="overlayLeft" width="1024" height="768"></canvas>
+      </div>
+      <div class="canvas-pane" id="paneRight">
+        <canvas id="canvasRight" width="1024" height="768"></canvas>
+        <canvas id="overlayRight" width="1024" height="768"></canvas>
+      </div>
+
+      <div id="startOverlay" class="overlay-card">
+        <div class="overlay-kicker">✦ BOTANICA FIND ✦</div>
+        <div class="overlay-title" id="overlaySceneTitle">유리 온실의 아침</div>
+        <button id="startBtn" class="primary-cta" data-icon="play">게임 시작</button>
+        <div class="overlay-meta" id="overlayMeta">보통 · 7곳 찾기 · 힌트 2회</div>
+      </div>
+
+      <div id="pauseOverlay" class="overlay-card hidden">
+        <div class="overlay-kicker">일시정지</div>
+        <div class="overlay-title">잠시 쉬어가는 온실</div>
+        <div class="overlay-actions">
+          <button id="resumeBtn" class="primary-cta" data-icon="play">계속하기</button>
+          <button id="restartFromPause" class="ghost-btn" data-icon="reset">처음부터</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loupePair" class="loupe-pair hidden" aria-hidden="true">
+      <div class="loupe-box">
+        <canvas id="loupeLeft" width="160" height="160"></canvas>
+        <span>원본</span>
+      </div>
+      <div class="loupe-box">
+        <canvas id="loupeRight" width="160" height="160"></canvas>
+        <span>변화</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<dialog id="popup"><div id="content"></div></dialog>
+<div id="reward" role="status"></div>
+<div id="message" role="status"></div>
+<script>
+window.__BOTANICA_CONFIG__ = {"port": 18741, "defaultMode": "normal", "modes": [{"id": "easy", "label": "쉬움", "differences": 5, "hints": 3, "seconds": 75, "missPenaltySec": 3}, {"id": "normal", "label": "보통", "differences": 7, "hints": 2, "seconds": 95, "missPenaltySec": 4}, {"id": "hard", "label": "어려움", "differences": 10, "hints": 1, "seconds": 120, "missPenaltySec": 5}]};
+;
+'use strict'
+
+window.BotanicaAudio = (() => {
+  let ctx = null
+  let musicEnabled = true
+  let sfxEnabled = true
+  let bgmTimer = null
+  let bgmStep = 0
+  let paused = false
+
+  // Warm Lydian/Pentatonic botanical harp motif (Hz)
+  const melody = [
+    261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63,
+    293.66, 369.99, 440.0, 587.33, 523.25, 440.0, 392.0, 329.63,
+  ]
+  const bass = [130.81, 130.81, 146.83, 164.81, 174.61, 164.81, 146.83, 130.81]
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext
+      if (!AC) return null
+      ctx = new AC()
+    }
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {})
+    }
+    return ctx
+  }
+
+  function tone(freq, dur, type = 'sine', gainVal = 0.08, delay = 0) {
+    const c = ensure()
+    if (!c) return
+    const now = c.currentTime + delay
+    const osc = c.createOscillator()
+    const g = c.createGain()
+    osc.type = type
+    osc.frequency.setValueAtTime(freq, now)
+    g.gain.setValueAtTime(0.0001, now)
+    g.gain.exponentialRampToValueAtTime(gainVal, now + 0.025)
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur)
+    osc.connect(g)
+    g.connect(c.destination)
+    osc.start(now)
+    osc.stop(now + dur + 0.04)
+  }
+
+  function startBgm() {
+    if (bgmTimer || !musicEnabled || paused) return
+    bgmTimer = setInterval(() => {
+      if (!musicEnabled || paused || document.hidden) return
+      const c = ensure()
+      if (!c || c.state !== 'running') return
+      const note = melody[bgmStep % melody.length]
+      tone(note, 1.35, 'triangle', 0.032, 0)
+      if (bgmStep % 2 === 0) {
+        const b = bass[Math.floor(bgmStep / 2) % bass.length]
+        tone(b, 2.2, 'sine', 0.028, 0)
+      }
+      bgmStep++
+    }, 680)
+  }
+
+  function stopBgm() {
+    if (bgmTimer) {
+      clearInterval(bgmTimer)
+      bgmTimer = null
+    }
+  }
+
+  return {
+    unlock() {
+      ensure()
+      if (musicEnabled && !paused) startBgm()
+    },
+    setMusic(on) {
+      musicEnabled = !!on
+      if (musicEnabled && !paused) startBgm()
+      else stopBgm()
+    },
+    setSfx(on) {
+      sfxEnabled = !!on
+    },
+    setPaused(p) {
+      paused = !!p
+      if (paused) stopBgm()
+      else if (musicEnabled) startBgm()
+    },
+    click() {
+      if (!sfxEnabled) return
+      tone(540, 0.07, 'triangle', 0.06)
+    },
+    found(combo = 1) {
+      if (!sfxEnabled) return
+      const shift = Math.min(combo - 1, 5) * 45
+      tone(523.25 + shift, 0.22, 'sine', 0.11, 0)
+      tone(659.25 + shift, 0.26, 'triangle', 0.1, 0.07)
+      tone(783.99 + shift, 0.36, 'sine', 0.09, 0.14)
+    },
+    miss() {
+      if (!sfxEnabled) return
+      tone(196, 0.16, 'sawtooth', 0.045, 0)
+      tone(164.81, 0.22, 'triangle', 0.05, 0.06)
+    },
+    hint() {
+      if (!sfxEnabled) return
+      tone(587.33, 0.24, 'sine', 0.08, 0)
+      tone(880.0, 0.35, 'sine', 0.07, 0.1)
+    },
+    win() {
+      if (!sfxEnabled) return
+      const notes = [523.25, 659.25, 783.99, 1046.5]
+      notes.forEach((n, i) => tone(n, 0.55, 'triangle', 0.1, i * 0.1))
+    },
+    lose() {
+      if (!sfxEnabled) return
+      const notes = [392.0, 349.23, 311.13, 261.63]
+      notes.forEach((n, i) => tone(n, 0.42, 'sine', 0.08, i * 0.12))
+    },
+  }
+})()
+
+;
+'use strict'
+
+;(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory()
+  } else {
+    root.BotanicaScenes = factory()
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  // Deterministic PRNG for procedural foliage/textures so Left & Right match 100%
+  function mulberry32(seed) {
+    let a = seed >>> 0
+    return function () {
+      a |= 0
+      a = (a + 0x6d2b79f5) | 0
+      let t = Math.imul(a ^ (a >>> 15), 1 | a)
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath()
+    ctx.moveTo(x + r, y)
+    ctx.arcTo(x + w, y, x + w, y + h, r)
+    ctx.arcTo(x + w, y + h, x, y + h, r)
+    ctx.arcTo(x, y + h, x, y, r)
+    ctx.arcTo(x, y, x + w, y, r)
+    ctx.closePath()
+  }
+
+  function drawLeaf(ctx, x, y, len, wid, angle, color, veinColor) {
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(angle)
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.moveTo(0, 0)
+    ctx.quadraticCurveTo(len * 0.45, -wid, len, 0)
+    ctx.quadraticCurveTo(len * 0.45, wid, 0, 0)
+    ctx.fill()
+    if (veinColor) {
+      ctx.strokeStyle = veinColor
+      ctx.lineWidth = 1.4
+      ctx.beginPath()
+      ctx.moveTo(3, 0)
+      ctx.lineTo(len * 0.85, 0)
+      ctx.stroke()
+    }
+    ctx.restore()
+  }
+
+  function drawFlower(ctx, x, y, r, petals, petalColor, centerColor, rot = 0) {
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(rot)
+    for (let i = 0; i < petals; i++) {
+      ctx.save()
+      ctx.rotate((i * Math.PI * 2) / petals)
+      ctx.fillStyle = petalColor
+      ctx.beginPath()
+      ctx.ellipse(r * 0.65, 0, r * 0.55, r * 0.34, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+    }
+    ctx.fillStyle = centerColor
+    ctx.beginPath()
+    ctx.arc(0, 0, r * 0.34, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  function drawButterfly(ctx, x, y, scale, wingColor, accent, angle = -0.25) {
+    ctx.save()
+    ctx.translate(x, y)
+    ctx.rotate(angle)
+    ctx.scale(scale, scale)
+    ctx.fillStyle = wingColor
+    ctx.beginPath()
+    ctx.ellipse(-11, -7, 13, 9, -0.4, 0, Math.PI * 2)
+    ctx.ellipse(11, -7, 13, 9, 0.4, 0, Math.PI * 2)
+    ctx.ellipse(-8, 7, 9, 7, 0.3, 0, Math.PI * 2)
+    ctx.ellipse(8, 7, 9, 7, -0.3, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = accent
+    ctx.beginPath()
+    ctx.arc(-13, -7, 3.6, 0, Math.PI * 2)
+    ctx.arc(13, -7, 3.6, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#1b1612'
+    ctx.beginPath()
+    ctx.ellipse(0, 0, 2.3, 10, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  function drawPot(ctx, x, y, w, h, color, rimColor) {
+    ctx.save()
+    ctx.fillStyle = color
+    ctx.beginPath()
+    ctx.moveTo(x - w * 0.44, y)
+    ctx.lineTo(x + w * 0.44, y)
+    ctx.lineTo(x + w * 0.34, y + h)
+    ctx.lineTo(x - w * 0.34, y + h)
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = rimColor
+    roundRect(ctx, x - w * 0.5, y - 12, w, 15, 5)
+    ctx.fill()
+    ctx.restore()
+  }
+
+  function drawSunbeams(ctx, x0, y0, count, spread, color) {
+    ctx.save()
+    for (let i = 0; i < count; i++) {
+      const grad = ctx.createLinearGradient(x0, y0, x0 + i * spread, 768)
+      grad.addColorStop(0, color)
+      grad.addColorStop(1, 'rgba(255,255,255,0)')
+      ctx.fillStyle = grad
+      ctx.beginPath()
+      ctx.moveTo(x0 + i * 70, y0)
+      ctx.lineTo(x0 + i * 70 + 48, y0)
+      ctx.lineTo(x0 + i * spread + 220, 768)
+      ctx.lineTo(x0 + i * spread + 60, 768)
+      ctx.closePath()
+      ctx.fill()
+    }
+    ctx.restore()
+  }
+
+  // Scene 1: Glass Conservatory Morning
+  function renderConservatory(ctx, has) {
+    // Sky & Glass dome background
+    const sky = ctx.createLinearGradient(0, 0, 0, 768)
+    sky.addColorStop(0, '#123e36')
+    sky.addColorStop(0.45, '#1e5b4c')
+    sky.addColorStop(1, '#0e2820')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Sunburst outside glass
+    const sunGrad = ctx.createRadialGradient(240, 140, 10, 240, 140, 320)
+    sunGrad.addColorStop(0, 'rgba(255, 243, 196, 0.72)')
+    sunGrad.addColorStop(0.5, 'rgba(240, 214, 138, 0.22)')
+    sunGrad.addColorStop(1, 'rgba(240, 214, 138, 0)')
+    ctx.fillStyle = sunGrad
+    ctx.fillRect(0, 0, 1024, 520)
+
+    // Arched Victorian iron mullions
+    ctx.strokeStyle = '#2d4a41'
+    ctx.lineWidth = 8
+    for (let i = 0; i < 4; i++) {
+      const cx = 140 + i * 248
+      ctx.beginPath()
+      ctx.arc(cx, 250, 118, Math.PI, 0)
+      ctx.lineTo(cx + 118, 560)
+      ctx.moveTo(cx - 118, 250)
+      ctx.lineTo(cx - 118, 560)
+      ctx.stroke()
+    }
+    // Diff 0: Stained glass rosette center color
+    ctx.save()
+    ctx.beginPath()
+    ctx.arc(512, 118, 46, 0, Math.PI * 2)
+    ctx.fillStyle = has(0) ? '#e87a90' : '#f2c86b'
+    ctx.fill()
+    ctx.strokeStyle = '#18332b'
+    ctx.lineWidth = 5
+    ctx.stroke()
+    for (let a = 0; a < 8; a++) {
+      const ang = (a * Math.PI) / 4
+      ctx.beginPath()
+      ctx.moveTo(512, 118)
+      ctx.lineTo(512 + Math.cos(ang) * 44, 118 + Math.sin(ang) * 44)
+      ctx.stroke()
+    }
+    ctx.restore()
+
+    drawSunbeams(ctx, 130, 0, 3, 110, 'rgba(255, 244, 198, 0.13)')
+
+    // Stone greenhouse floor
+    const floor = ctx.createLinearGradient(0, 540, 0, 768)
+    floor.addColorStop(0, '#273832')
+    floor.addColorStop(1, '#121d19')
+    ctx.fillStyle = floor
+    ctx.fillRect(0, 540, 1024, 228)
+    // Tile lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)'
+    ctx.lineWidth = 2
+    for (let y = 570; y < 768; y += 44) {
+      ctx.beginPath()
+      ctx.moveTo(0, y)
+      ctx.lineTo(1024, y)
+      ctx.stroke()
+    }
+
+    // Wooden potting bench
+    ctx.fillStyle = '#5c3c28'
+    roundRect(ctx, 88, 480, 848, 34, 8)
+    ctx.fill()
+    ctx.fillStyle = '#442b1c'
+    ctx.fillRect(130, 514, 24, 180)
+    ctx.fillRect(870, 514, 24, 180)
+    ctx.fillRect(130, 610, 764, 16)
+
+    // Hanging basket left (Diff 1: missing extra hanging vine)
+    ctx.strokeStyle = '#9e8458'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(210, 0)
+    ctx.lineTo(210, 185)
+    ctx.stroke()
+    drawPot(ctx, 210, 192, 92, 42, '#b96944', '#d4825c')
+    for (let i = -3; i <= 3; i++) {
+      drawLeaf(ctx, 210 + i * 10, 186, 62, 18, -1.6 + i * 0.32, '#35a66f', '#82e8b4')
+    }
+    if (!has(1)) {
+      drawLeaf(ctx, 195, 232, 68, 16, 1.8, '#2b8a5b', '#73d9a5')
+      drawLeaf(ctx, 224, 232, 66, 16, 1.3, '#38b276', '#8ef0be')
+    }
+
+    // Hanging brass lantern right (Diff 2: lit glow vs unlit)
+    ctx.strokeStyle = '#b4924c'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(830, 0)
+    ctx.lineTo(830, 170)
+    ctx.stroke()
+    ctx.fillStyle = has(2) ? '#3c574d' : '#ffdf78'
+    roundRect(ctx, 804, 170, 52, 74, 14)
+    ctx.fill()
+    ctx.strokeStyle = '#c89e4b'
+    ctx.lineWidth = 4
+    ctx.stroke()
+    if (!has(2)) {
+      const lg = ctx.createRadialGradient(830, 207, 8, 830, 207, 90)
+      lg.addColorStop(0, 'rgba(255, 232, 130, 0.45)')
+      lg.addColorStop(1, 'rgba(255, 232, 130, 0)')
+      ctx.fillStyle = lg
+      ctx.beginPath()
+      ctx.arc(830, 207, 90, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Monstera plant on left bench (Diff 3: pot color terracotta vs cobalt)
+    const leftPotCol = has(3) ? '#2f6f99' : '#c7663e'
+    const leftRimCol = has(3) ? '#4b92bd' : '#e08057'
+    for (let i = 0; i < 6; i++) {
+      const ang = -2.4 + i * 0.36
+      drawLeaf(ctx, 210, 395, 120, 38, ang, i % 2 ? '#238257' : '#32a36e', '#8ce8ba')
+    }
+    drawPot(ctx, 210, 405, 118, 76, leftPotCol, leftRimCol)
+
+    // Brass watering can center-left (Diff 4: spout direction flipped)
+    ctx.save()
+    ctx.translate(425, 438)
+    if (has(4)) ctx.scale(-1, 1)
+    ctx.fillStyle = '#d4a64a'
+    roundRect(ctx, -38, -32, 76, 74, 10)
+    ctx.fill()
+    ctx.strokeStyle = '#b4832c'
+    ctx.lineWidth = 7
+    ctx.beginPath()
+    ctx.arc(-36, 4, 24, Math.PI * 0.5, Math.PI * 1.5)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.moveTo(36, 12)
+    ctx.lineTo(78, -28)
+    ctx.stroke()
+    ctx.fillStyle = '#f0ca72'
+    ctx.beginPath()
+    ctx.ellipse(82, -32, 10, 15, 0.7, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+
+    // Blooming Orchid center-right (Diff 5: 3 blossoms vs 2 blossoms)
+    ctx.strokeStyle = '#3b8c57'
+    ctx.lineWidth = 5
+    ctx.beginPath()
+    ctx.moveTo(645, 412)
+    ctx.quadraticCurveTo(635, 320, 675, 255)
+    ctx.stroke()
+    drawFlower(ctx, 668, 265, 26, 5, '#f6a5c0', '#ffe07d')
+    drawFlower(ctx, 646, 315, 24, 5, '#f48fb1', '#ffe07d')
+    if (!has(5)) {
+      drawFlower(ctx, 682, 336, 22, 5, '#f8bbd0', '#ffe07d')
+    }
+    drawPot(ctx, 645, 412, 96, 68, '#d9cfc1', '#efe7da')
+
+    // Tall Fern on right (Diff 6: golden butterfly resting on fern)
+    for (let i = 0; i < 7; i++) {
+      drawLeaf(ctx, 835, 405, 130, 26, -2.5 + i * 0.33, '#2d9460', '#7ee3ae')
+    }
+    drawPot(ctx, 835, 408, 108, 72, '#b55e3c', '#cf7754')
+    if (!has(6)) {
+      drawButterfly(ctx, 892, 316, 1.15, '#f7c948', '#fff5cc', -0.3)
+    }
+
+    // Blue butterfly floating top-left (Diff 7: color blue vs coral)
+    drawButterfly(ctx, 355, 215, 1.25, has(7) ? '#ff7f6e' : '#66c7ff', '#ffffff', 0.25)
+
+    // Stack of gardening books under bench (Diff 8: red book missing on top)
+    ctx.fillStyle = '#2d5c4e'
+    roundRect(ctx, 270, 578, 130, 32, 4)
+    ctx.fill()
+    ctx.fillStyle = '#8b6a3e'
+    roundRect(ctx, 282, 550, 114, 28, 4)
+    ctx.fill()
+    if (!has(8)) {
+      ctx.fillStyle = '#a83e4a'
+      roundRect(ctx, 294, 526, 94, 24, 4)
+      ctx.fill()
+    }
+
+    // Sleeping ginger cat on floor bottom-right (Diff 9: cat collar / bell present vs missing)
+    ctx.save()
+    ctx.translate(680, 678)
+    ctx.fillStyle = '#d98a45'
+    ctx.beginPath()
+    ctx.ellipse(0, 0, 56, 32, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(-40, -14, 24, 0, Math.PI * 2)
+    ctx.fill()
+    // ears
+    ctx.beginPath()
+    ctx.moveTo(-56, -28)
+    ctx.lineTo(-48, -48)
+    ctx.lineTo(-36, -34)
+    ctx.moveTo(-36, -34)
+    ctx.lineTo(-26, -48)
+    ctx.lineTo(-20, -26)
+    ctx.fill()
+    // tail
+    ctx.strokeStyle = '#c47533'
+    ctx.lineWidth = 12
+    ctx.lineCap = 'round'
+    ctx.beginPath()
+    ctx.moveTo(48, 8)
+    ctx.quadraticCurveTo(85, 22, 76, -8)
+    ctx.stroke()
+    // sleeping eyes
+    ctx.strokeStyle = '#3a2210'
+    ctx.lineWidth = 2.5
+    ctx.beginPath()
+    ctx.arc(-48, -12, 5, 0.1, Math.PI - 0.1)
+    ctx.stroke()
+    ctx.beginPath()
+    ctx.arc(-33, -12, 5, 0.1, Math.PI - 0.1)
+    ctx.stroke()
+    if (!has(9)) {
+      ctx.fillStyle = '#ffdf70'
+      ctx.beginPath()
+      ctx.arc(-28, 6, 8, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    ctx.restore()
+  }
+
+  // Scene 2: Lotus Pond Garden
+  function renderLotusPond(ctx, has) {
+    const water = ctx.createLinearGradient(0, 0, 0, 768)
+    water.addColorStop(0, '#0d3638')
+    water.addColorStop(0.5, '#134d4f')
+    water.addColorStop(1, '#092629')
+    ctx.fillStyle = water
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Ripples
+    ctx.strokeStyle = 'rgba(162, 242, 232, 0.12)'
+    ctx.lineWidth = 2
+    for (const [rx, ry, rr] of [[240, 290, 95], [680, 480, 120], [450, 620, 85]]) {
+      ctx.beginPath()
+      ctx.ellipse(rx, ry, rr, rr * 0.45, 0, 0, Math.PI * 2)
+      ctx.stroke()
+    }
+
+    // Wooden dock top-left (Diff 0: extra plank nail/lantern on dock)
+    ctx.fillStyle = '#5a3d2b'
+    ctx.fillRect(0, 0, 320, 120)
+    ctx.strokeStyle = '#3a2417'
+    ctx.lineWidth = 3
+    for (let x = 40; x < 320; x += 48) {
+      ctx.beginPath()
+      ctx.moveTo(x, 0)
+      ctx.lineTo(x, 120)
+      ctx.stroke()
+    }
+    if (!has(0)) {
+      ctx.fillStyle = '#f6d475'
+      roundRect(ctx, 236, 36, 46, 56, 10)
+      ctx.fill()
+      ctx.strokeStyle = '#3a2417'
+      ctx.lineWidth = 4
+      ctx.stroke()
+    }
+
+    // Stone lantern top-right (Diff 1: flame inside stone lantern)
+    ctx.fillStyle = '#6c7a78'
+    roundRect(ctx, 840, 105, 86, 110, 10)
+    ctx.fill()
+    ctx.fillStyle = '#52605e'
+    ctx.beginPath()
+    ctx.moveTo(815, 115)
+    ctx.lineTo(883, 62)
+    ctx.lineTo(951, 115)
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = has(1) ? '#263332' : '#ffcf66'
+    roundRect(ctx, 863, 134, 40, 44, 6)
+    ctx.fill()
+
+    // Lily pads
+    function lilyPad(x, y, r, notchAng, col = '#2a8559') {
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.fillStyle = col
+      ctx.beginPath()
+      ctx.moveTo(0, 0)
+      ctx.arc(0, 0, r, notchAng + 0.25, notchAng + Math.PI * 2 - 0.25)
+      ctx.closePath()
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(155, 240, 195, 0.25)'
+      ctx.lineWidth = 2
+      for (let i = 0; i < 6; i++) {
+        const a = notchAng + 0.6 + i * 0.9
+        ctx.beginPath()
+        ctx.moveTo(0, 0)
+        ctx.lineTo(Math.cos(a) * r * 0.85, Math.sin(a) * r * 0.85)
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
+
+    lilyPad(205, 310, 82, 0.4)
+    lilyPad(365, 225, 64, 2.1, '#23754d')
+    lilyPad(610, 260, 88, 4.2)
+    lilyPad(795, 395, 78, 1.3, '#2f9462')
+    lilyPad(260, 585, 92, 5.1)
+    lilyPad(565, 595, 84, 3.0, '#24784f')
+    // Diff 2: small extra lily pad center
+    if (!has(2)) {
+      lilyPad(465, 395, 48, 0.9, '#39a870')
+    }
+
+    // Lotus blossoms
+    // Diff 3: left lotus pink vs white
+    drawFlower(ctx, 205, 305, 40, 8, has(3) ? '#f7f9fb' : '#ff99bd', '#ffd966')
+    drawFlower(ctx, 615, 255, 44, 8, '#ffb3cf', '#ffd966', 0.3)
+    // Diff 4: bottom-left lotus missing
+    if (!has(4)) {
+      drawFlower(ctx, 265, 580, 38, 8, '#ff8cb4', '#ffe17d', 0.2)
+    }
+    // Diff 5: bottom-right lotus color peach vs lavender
+    drawFlower(ctx, 565, 590, 36, 8, has(5) ? '#b89cff' : '#ffb88c', '#ffe17d')
+
+    // Koi fish
+    function drawKoi(x, y, scale, angle, bodyCol, spotCol) {
+      ctx.save()
+      ctx.translate(x, y)
+      ctx.rotate(angle)
+      ctx.scale(scale, scale)
+      ctx.fillStyle = bodyCol
+      ctx.beginPath()
+      ctx.ellipse(0, 0, 48, 17, 0, 0, Math.PI * 2)
+      ctx.fill()
+      // tail
+      ctx.beginPath()
+      ctx.moveTo(-42, 0)
+      ctx.lineTo(-68, -18)
+      ctx.lineTo(-60, 0)
+      ctx.lineTo(-68, 18)
+      ctx.closePath()
+      ctx.fill()
+      // spots
+      ctx.fillStyle = spotCol
+      ctx.beginPath()
+      ctx.ellipse(8, -4, 14, 9, 0.2, 0, Math.PI * 2)
+      ctx.ellipse(-16, 4, 10, 6, -0.2, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#111'
+      ctx.beginPath()
+      ctx.arc(34, -6, 2.8, 0, Math.PI * 2)
+      ctx.arc(34, 6, 2.8, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+    }
+
+    // Diff 6: Koi #1 facing direction flipped
+    drawKoi(435, 495, 1.15, has(6) ? 2.7 : -0.45, '#ff7340', '#fff7e8')
+    // Diff 7: Koi #2 color gold vs white-red
+    drawKoi(755, 620, 1.05, -2.5, has(7) ? '#f7f7f7' : '#f7c548', '#e64c3c')
+
+    // Dragonfly top-center (Diff 8: dragonfly missing)
+    if (!has(8)) {
+      ctx.save()
+      ctx.translate(505, 125)
+      ctx.rotate(-0.3)
+      ctx.fillStyle = 'rgba(180, 245, 255, 0.72)'
+      ctx.beginPath()
+      ctx.ellipse(-18, -10, 24, 6, -0.2, 0, Math.PI * 2)
+      ctx.ellipse(18, -10, 24, 6, 0.2, 0, Math.PI * 2)
+      ctx.ellipse(-15, 4, 20, 5, 0.2, 0, Math.PI * 2)
+      ctx.ellipse(15, 4, 20, 5, -0.2, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#4adbc8'
+      roundRect(ctx, -3, -16, 6, 48, 3)
+      ctx.fill()
+      ctx.restore()
+    }
+
+    // Frog sitting on right lily pad (Diff 9: frog present vs missing)
+    if (!has(9)) {
+      ctx.save()
+      ctx.translate(795, 385)
+      ctx.fillStyle = '#62c462'
+      ctx.beginPath()
+      ctx.ellipse(0, 6, 24, 18, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.beginPath()
+      ctx.arc(-10, -10, 9, 0, Math.PI * 2)
+      ctx.arc(10, -10, 9, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#111'
+      ctx.beginPath()
+      ctx.arc(-10, -11, 4, 0, Math.PI * 2)
+      ctx.arc(10, -11, 4, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+    }
+  }
+
+  // Scene 3: Herbalist's Apothecary Desk
+  function renderApothecary(ctx, has) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 768)
+    bg.addColorStop(0, '#1c1816')
+    bg.addColorStop(0.62, '#2d241e')
+    bg.addColorStop(1, '#3e2d21')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Wooden shelves
+    ctx.fillStyle = '#4d3526'
+    ctx.fillRect(60, 210, 904, 22)
+    ctx.fillRect(60, 395, 904, 22)
+    // Desk surface
+    ctx.fillStyle = '#5c3f2c'
+    ctx.fillRect(0, 550, 1024, 218)
+    ctx.fillStyle = '#422b1d'
+    ctx.fillRect(0, 550, 1024, 12)
+
+    function drawBottle(x, y, w, h, liquidCol, cork = true) {
+      ctx.save()
+      ctx.fillStyle = 'rgba(210, 245, 235, 0.16)'
+      roundRect(ctx, x - w / 2, y - h, w, h, 14)
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(235, 248, 242, 0.45)'
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+      // liquid
+      ctx.fillStyle = liquidCol
+      roundRect(ctx, x - w / 2 + 5, y - h * 0.62, w - 10, h * 0.57, 9)
+      ctx.fill()
+      // neck
+      ctx.fillStyle = 'rgba(210, 245, 235, 0.22)'
+      ctx.fillRect(x - w * 0.22, y - h - 22, w * 0.44, 24)
+      if (cork) {
+        ctx.fillStyle = '#b98955'
+        roundRect(ctx, x - w * 0.2, y - h - 34, w * 0.4, 16, 4)
+        ctx.fill()
+      }
+      ctx.restore()
+    }
+
+    // Top shelf bottles
+    // Diff 0: Bottle 1 liquid green vs magenta
+    drawBottle(165, 210, 62, 104, has(0) ? '#d95b9a' : '#42c48c')
+    drawBottle(275, 210, 54, 88, '#58a8e6')
+    // Diff 1: Bottle 3 missing cork
+    drawBottle(385, 210, 68, 114, '#e6b145', !has(1))
+
+    // Hanging dried lavender bundles top-right (Diff 2: 3 bundles vs 2 bundles)
+    const bundleXs = has(2) ? [635, 765] : [635, 765, 895]
+    for (const bx of bundleXs) {
+      ctx.strokeStyle = '#5c8c58'
+      ctx.lineWidth = 3
+      for (let i = -2; i <= 2; i++) {
+        ctx.beginPath()
+        ctx.moveTo(bx, 40)
+        ctx.lineTo(bx + i * 10, 175)
+        ctx.stroke()
+        ctx.fillStyle = '#a87de8'
+        ctx.beginPath()
+        ctx.ellipse(bx + i * 10, 165, 6, 18, 0, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      ctx.fillStyle = '#d9b56c'
+      ctx.fillRect(bx - 16, 62, 32, 9)
+    }
+
+    // Middle shelf
+    // Diff 3: Glowing crystal jar left
+    drawBottle(190, 395, 80, 112, has(3) ? '#4b5c58' : '#7ef5d4')
+    // Diff 4: Brass scale on middle shelf tilted
+    ctx.save()
+    ctx.translate(495, 395)
+    ctx.fillStyle = '#cfa048'
+    ctx.fillRect(-45, -14, 90, 14)
+    ctx.fillRect(-7, -125, 14, 112)
+    ctx.save()
+    ctx.translate(0, -112)
+    ctx.rotate(has(4) ? 0.22 : -0.05)
+    ctx.fillRect(-86, -4, 172, 8)
+    ctx.strokeStyle = '#e5bd6c'
+    ctx.lineWidth = 2.5
+    ctx.beginPath()
+    ctx.moveTo(-76, 4)
+    ctx.lineTo(-96, 56)
+    ctx.moveTo(-76, 4)
+    ctx.lineTo(-56, 56)
+    ctx.moveTo(76, 4)
+    ctx.lineTo(56, 56)
+    ctx.moveTo(76, 4)
+    ctx.lineTo(96, 56)
+    ctx.stroke()
+    ctx.fillStyle = '#e5bd6c'
+    ctx.beginPath()
+    ctx.arc(-76, 56, 26, 0, Math.PI)
+    ctx.arc(76, 56, 26, 0, Math.PI)
+    ctx.fill()
+    ctx.restore()
+    ctx.restore()
+
+    // Middle shelf right: Terrarium dome (Diff 5: mushroom inside terrarium)
+    ctx.fillStyle = '#3d2c22'
+    roundRect(ctx, 735, 376, 150, 19, 6)
+    ctx.fill()
+    ctx.fillStyle = 'rgba(195, 245, 225, 0.14)'
+    ctx.beginPath()
+    ctx.arc(810, 376, 68, Math.PI, 0)
+    ctx.fill()
+    ctx.strokeStyle = 'rgba(235, 250, 240, 0.45)'
+    ctx.lineWidth = 2.5
+    ctx.stroke()
+    drawLeaf(ctx, 795, 374, 48, 14, -1.9, '#39b574')
+    drawLeaf(ctx, 815, 374, 52, 14, -1.1, '#2f9660')
+    if (!has(5)) {
+      ctx.fillStyle = '#f2e8d5'
+      ctx.fillRect(822, 344, 10, 30)
+      ctx.fillStyle = '#e85d5d'
+      ctx.beginPath()
+      ctx.arc(827, 344, 18, Math.PI, 0)
+      ctx.fill()
+    }
+
+    // Desk: Open botanical sketchbook center (Diff 6: drawn flower color gold vs blue)
+    ctx.fillStyle = '#efe5cf'
+    roundRect(ctx, 325, 565, 340, 165, 8)
+    ctx.fill()
+    ctx.strokeStyle = '#998260'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(495, 565)
+    ctx.lineTo(495, 730)
+    ctx.stroke()
+    drawFlower(ctx, 412, 645, 34, 6, has(6) ? '#4f9be8' : '#e8b339', '#6e4526')
+    ctx.strokeStyle = '#735c40'
+    ctx.lineWidth = 2
+    for (let y = 595; y < 705; y += 18) {
+      ctx.beginPath()
+      ctx.moveTo(520, y)
+      ctx.lineTo(638, y)
+      ctx.stroke()
+    }
+
+    // Mortar & pestle left (Diff 7: pestle missing)
+    if (!has(7)) {
+      ctx.save()
+      ctx.translate(182, 608)
+      ctx.rotate(0.45)
+      ctx.fillStyle = '#9ca8a3'
+      roundRect(ctx, -10, -56, 20, 74, 9)
+      ctx.fill()
+      ctx.restore()
+    }
+    ctx.fillStyle = '#7e8c87'
+    ctx.beginPath()
+    ctx.arc(165, 622, 58, 0, Math.PI)
+    ctx.fill()
+    ctx.fillStyle = '#62706b'
+    ctx.fillRect(128, 676, 74, 18)
+
+    // Wax candle right (Diff 8: candle flame lit vs unlit)
+    ctx.fillStyle = '#f2e4c4'
+    roundRect(ctx, 792, 540, 44, 130, 8)
+    ctx.fill()
+    ctx.fillStyle = '#cfa048'
+    roundRect(ctx, 770, 668, 88, 16, 6)
+    ctx.fill()
+    if (!has(8)) {
+      ctx.fillStyle = '#ffbe42'
+      ctx.beginPath()
+      ctx.ellipse(814, 514, 12, 24, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#fff5b8'
+      ctx.beginPath()
+      ctx.ellipse(814, 520, 6, 12, 0, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Quill pen bottom-right (Diff 9: feather color white vs crimson)
+    ctx.save()
+    ctx.translate(918, 668)
+    ctx.rotate(-0.55)
+    ctx.fillStyle = has(9) ? '#d94c5c' : '#f4f0e8'
+    ctx.beginPath()
+    ctx.ellipse(0, -45, 16, 52, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#c49d56'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(0, 26)
+    ctx.lineTo(0, -90)
+    ctx.stroke()
+    ctx.restore()
+  }
+
+  // Scene 4: Glowing Mushroom Glade
+  function renderMushroomGlade(ctx, has) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 768)
+    bg.addColorStop(0, '#071421')
+    bg.addColorStop(0.55, '#0f2b36')
+    bg.addColorStop(1, '#091f1a')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Crescent Moon top-right (Diff 0: full moon vs crescent)
+    ctx.fillStyle = '#f7ebc1'
+    ctx.beginPath()
+    ctx.arc(845, 118, 48, 0, Math.PI * 2)
+    ctx.fill()
+    if (!has(0)) {
+      ctx.fillStyle = '#091826'
+      ctx.beginPath()
+      ctx.arc(864, 108, 42, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Forest silhouettes
+    ctx.fillStyle = '#0b1e24'
+    for (const tx of [95, 290, 560, 740, 940]) {
+      ctx.fillRect(tx - 24, 0, 48, 560)
+    }
+
+    // Mossy hills
+    ctx.fillStyle = '#13382c'
+    ctx.beginPath()
+    ctx.ellipse(280, 650, 420, 180, 0, 0, Math.PI * 2)
+    ctx.ellipse(780, 680, 440, 190, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Glowing stream center
+    ctx.fillStyle = '#256c78'
+    ctx.beginPath()
+    ctx.moveTo(475, 530)
+    ctx.quadraticCurveTo(540, 635, 420, 768)
+    ctx.lineTo(585, 768)
+    ctx.quadraticCurveTo(640, 640, 540, 530)
+    ctx.closePath()
+    ctx.fill()
+
+    function mushroom(x, y, stemH, capR, capCol, spotCol, spots = 5) {
+      ctx.save()
+      ctx.fillStyle = '#e9dec7'
+      roundRect(ctx, x - capR * 0.24, y - stemH, capR * 0.48, stemH, 12)
+      ctx.fill()
+      ctx.fillStyle = capCol
+      ctx.beginPath()
+      ctx.ellipse(x, y - stemH, capR, capR * 0.62, 0, Math.PI, 0)
+      ctx.closePath()
+      ctx.fill()
+      ctx.fillStyle = spotCol
+      for (let i = 0; i < spots; i++) {
+        const sx = x - capR * 0.65 + (i / Math.max(1, spots - 1)) * capR * 1.3
+        const sy = y - stemH - capR * 0.25 - (i % 2) * capR * 0.16
+        ctx.beginPath()
+        ctx.arc(sx, sy, capR * 0.1, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      ctx.restore()
+    }
+
+    // Giant Mushroom Left (Diff 1: cap color red vs teal)
+    mushroom(220, 590, 165, 118, has(1) ? '#2db8a8' : '#d94b54', '#fff5de', 5)
+    // Diff 2: small mushroom next to giant left missing
+    if (!has(2)) {
+      mushroom(355, 615, 78, 52, '#f0944d', '#fff6dc', 3)
+    }
+
+    // Center-right glowing blue mushroom (Diff 3: spot count / glow halo)
+    mushroom(690, 575, 145, 98, '#3f8cff', has(3) ? '#ffde70' : '#ccf6ff', 4)
+
+    // Right mushroom (Diff 4: color purple vs coral)
+    mushroom(860, 625, 105, 72, has(4) ? '#f2796b' : '#9c63e6', '#f7ecff', 4)
+
+    // Owl perched on branch top-left (Diff 5: owl missing)
+    ctx.strokeStyle = '#182b2e'
+    ctx.lineWidth = 14
+    ctx.beginPath()
+    ctx.moveTo(0, 225)
+    ctx.quadraticCurveTo(150, 215, 265, 250)
+    ctx.stroke()
+    if (!has(5)) {
+      ctx.save()
+      ctx.translate(175, 182)
+      ctx.fillStyle = '#8a6c54'
+      ctx.beginPath()
+      ctx.ellipse(0, 8, 28, 36, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#ffdf78'
+      ctx.beginPath()
+      ctx.arc(-10, -4, 8, 0, Math.PI * 2)
+      ctx.arc(10, -4, 8, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#111'
+      ctx.beginPath()
+      ctx.arc(-10, -4, 3.5, 0, Math.PI * 2)
+      ctx.arc(10, -4, 3.5, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.restore()
+    }
+
+    // Fireflies (Diff 6: big golden firefly center-top missing)
+    const flies = [[145, 340], [395, 290], [630, 310], [780, 370], [925, 295]]
+    for (const [fx, fy] of flies) {
+      ctx.fillStyle = 'rgba(255, 236, 138, 0.85)'
+      ctx.beginPath()
+      ctx.arc(fx, fy, 5, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    if (!has(6)) {
+      const fg = ctx.createRadialGradient(512, 235, 4, 512, 235, 32)
+      fg.addColorStop(0, '#fff9c4')
+      fg.addColorStop(1, 'rgba(255, 235, 120, 0)')
+      ctx.fillStyle = fg
+      ctx.beginPath()
+      ctx.arc(512, 235, 32, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Fern cluster bottom-left (Diff 7: golden flower on fern)
+    for (let i = 0; i < 5; i++) {
+      drawLeaf(ctx, 115, 710, 115, 24, -2.1 + i * 0.35, '#25875c', '#74e3b0')
+    }
+    if (!has(7)) {
+      drawFlower(ctx, 132, 648, 22, 5, '#ffe070', '#ffffff')
+    }
+
+    // Snail on mossy stone bottom-center-right (Diff 8: snail present vs missing)
+    ctx.fillStyle = '#475e59'
+    ctx.beginPath()
+    ctx.ellipse(655, 705, 62, 26, 0, 0, Math.PI * 2)
+    ctx.fill()
+    if (!has(8)) {
+      ctx.fillStyle = '#d9b589'
+      ctx.beginPath()
+      ctx.ellipse(655, 676, 26, 9, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#b86f46'
+      ctx.beginPath()
+      ctx.arc(648, 665, 17, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Hanging glowing vine top-center (Diff 9: color cyan vs pink)
+    ctx.strokeStyle = '#2d8267'
+    ctx.lineWidth = 4
+    ctx.beginPath()
+    ctx.moveTo(410, 0)
+    ctx.quadraticCurveTo(430, 95, 395, 175)
+    ctx.stroke()
+    ctx.fillStyle = has(9) ? '#ff8ec7' : '#7ef9ff'
+    for (const [bx, by] of [[414, 65], [418, 115], [402, 165]]) {
+      ctx.beginPath()
+      ctx.arc(bx, by, 9, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+
+  // Scene 5: Arid Cactus Pavilion
+  function renderCactusPavilion(ctx, has) {
+    const sky = ctx.createLinearGradient(0, 0, 0, 560)
+    sky.addColorStop(0, '#46263d')
+    sky.addColorStop(0.55, '#a85148')
+    sky.addColorStop(1, '#e89d58')
+    ctx.fillStyle = sky
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Desert sun (Diff 0: sun size / ring)
+    ctx.fillStyle = '#ffe594'
+    ctx.beginPath()
+    ctx.arc(512, 175, has(0) ? 74 : 52, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Terracotta archway
+    ctx.fillStyle = '#8c4434'
+    ctx.fillRect(0, 0, 1024, 92)
+    ctx.fillRect(0, 0, 74, 768)
+    ctx.fillRect(950, 0, 74, 768)
+    ctx.strokeStyle = '#c46c4e'
+    ctx.lineWidth = 10
+    ctx.beginPath()
+    ctx.arc(512, 340, 438, Math.PI, 0)
+    ctx.stroke()
+
+    // Sand floor
+    const sand = ctx.createLinearGradient(0, 500, 0, 768)
+    sand.addColorStop(0, '#c98850')
+    sand.addColorStop(1, '#8c5330')
+    ctx.fillStyle = sand
+    ctx.fillRect(0, 500, 1024, 268)
+
+    // Tall Saguaro Left (Diff 1: missing right arm)
+    ctx.fillStyle = '#2c7d55'
+    roundRect(ctx, 185, 235, 58, 315, 28)
+    ctx.fill()
+    roundRect(ctx, 128, 315, 64, 38, 18)
+    ctx.fill()
+    roundRect(ctx, 128, 255, 38, 92, 18)
+    ctx.fill()
+    if (!has(1)) {
+      roundRect(ctx, 236, 355, 64, 38, 18)
+      ctx.fill()
+      roundRect(ctx, 264, 285, 38, 102, 18)
+      ctx.fill()
+    }
+    // Diff 2: Cactus flower on top of Saguaro
+    if (!has(2)) {
+      drawFlower(ctx, 214, 230, 22, 6, '#ff6b8b', '#ffe670')
+    }
+
+    // Barrel cactus center-left (Diff 3: pot stripe color)
+    ctx.fillStyle = '#339462'
+    ctx.beginPath()
+    ctx.arc(395, 498, 56, 0, Math.PI * 2)
+    ctx.fill()
+    drawPot(ctx, 395, 535, 114, 76, '#b85035', '#d66b4c')
+    ctx.fillStyle = has(3) ? '#4ac4d6' : '#f5d276'
+    ctx.fillRect(354, 565, 82, 14)
+
+    // Prickly pear center-right (Diff 4: extra upper pad)
+    ctx.fillStyle = '#3aa36a'
+    ctx.beginPath()
+    ctx.ellipse(620, 485, 44, 58, -0.1, 0, Math.PI * 2)
+    ctx.ellipse(575, 412, 32, 42, -0.4, 0, Math.PI * 2)
+    ctx.fill()
+    if (!has(4)) {
+      ctx.beginPath()
+      ctx.ellipse(668, 405, 34, 44, 0.35, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    drawPot(ctx, 620, 532, 110, 74, '#36688a', '#5289ad')
+
+    // Tall columnar cactus right (Diff 5: color green vs blue-green)
+    ctx.fillStyle = has(5) ? '#3c9699' : '#2f8252'
+    roundRect(ctx, 800, 275, 56, 265, 26)
+    ctx.fill()
+    roundRect(ctx, 756, 355, 42, 185, 20)
+    ctx.fill()
+    drawPot(ctx, 810, 525, 128, 80, '#c4663b', '#de8054')
+
+    // Hanging macrame pot top-left (Diff 6: missing tassel)
+    ctx.strokeStyle = '#f2e0c4'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.moveTo(315, 90)
+    ctx.lineTo(315, 185)
+    ctx.stroke()
+    drawPot(ctx, 315, 190, 74, 48, '#e8d7bc', '#f7ebd7')
+    if (!has(6)) {
+      ctx.fillStyle = '#e87e54'
+      ctx.beginPath()
+      ctx.moveTo(315, 240)
+      ctx.lineTo(302, 282)
+      ctx.lineTo(328, 282)
+      ctx.closePath()
+      ctx.fill()
+    }
+
+    // Patterned rug bottom-center (Diff 7: diamond motif color)
+    ctx.fillStyle = '#a83c3c'
+    roundRect(ctx, 300, 646, 424, 92, 10)
+    ctx.fill()
+    ctx.fillStyle = has(7) ? '#59d4c4' : '#f2c864'
+    for (let x = 355; x <= 670; x += 78) {
+      ctx.beginPath()
+      ctx.moveTo(x, 666)
+      ctx.lineTo(x + 26, 692)
+      ctx.lineTo(x, 718)
+      ctx.lineTo(x - 26, 692)
+      ctx.closePath()
+      ctx.fill()
+    }
+
+    // Desert lizard on sand bottom-left (Diff 8: lizard missing)
+    if (!has(8)) {
+      ctx.save()
+      ctx.translate(182, 668)
+      ctx.fillStyle = '#e69d3c'
+      ctx.beginPath()
+      ctx.ellipse(0, 0, 34, 11, -0.15, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.beginPath()
+      ctx.arc(34, -5, 11, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.strokeStyle = '#e69d3c'
+      ctx.lineWidth = 6
+      ctx.beginPath()
+      ctx.moveTo(-30, 4)
+      ctx.quadraticCurveTo(-62, 14, -76, -4)
+      ctx.stroke()
+      ctx.restore()
+    }
+
+    // Birds flying top-right (Diff 9: 3 birds vs 1 bird)
+    const birds = has(9) ? [[715, 175]] : [[715, 175], [768, 152], [810, 195]]
+    ctx.strokeStyle = '#3d1e2b'
+    ctx.lineWidth = 3.5
+    for (const [bx, by] of birds) {
+      ctx.beginPath()
+      ctx.moveTo(bx - 16, by)
+      ctx.quadraticCurveTo(bx - 8, by - 12, bx, by)
+      ctx.quadraticCurveTo(bx + 8, by - 12, bx + 16, by)
+      ctx.stroke()
+    }
+  }
+
+  // Scene 6: Butterfly Pavilion
+  function renderButterflyPavilion(ctx, has) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 768)
+    bg.addColorStop(0, '#14394a')
+    bg.addColorStop(0.55, '#25606e')
+    bg.addColorStop(1, '#163d34')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Garden archway
+    ctx.strokeStyle = '#dce8e4'
+    ctx.lineWidth = 14
+    ctx.beginPath()
+    ctx.arc(512, 370, 330, Math.PI, 0)
+    ctx.lineTo(842, 620)
+    ctx.moveTo(182, 370)
+    ctx.lineTo(182, 620)
+    ctx.stroke()
+
+    // Lawn
+    ctx.fillStyle = '#1d543c'
+    ctx.fillRect(0, 560, 1024, 208)
+
+    // Ornate bench center (Diff 0: bench color ivory vs teal)
+    ctx.fillStyle = has(0) ? '#4ba8a8' : '#efeae0'
+    roundRect(ctx, 322, 465, 380, 26, 8)
+    ctx.fill()
+    roundRect(ctx, 338, 520, 348, 22, 6)
+    ctx.fill()
+    ctx.fillRect(352, 465, 16, 130)
+    ctx.fillRect(656, 465, 16, 130)
+
+    // Birdcage hanging top-left (Diff 1: birdcage missing)
+    if (!has(1)) {
+      ctx.strokeStyle = '#e5c678'
+      ctx.lineWidth = 4
+      ctx.beginPath()
+      ctx.moveTo(155, 0)
+      ctx.lineTo(155, 130)
+      ctx.stroke()
+      ctx.beginPath()
+      ctx.arc(155, 185, 52, Math.PI, 0)
+      ctx.lineTo(207, 255)
+      ctx.lineTo(103, 255)
+      ctx.closePath()
+      ctx.stroke()
+    }
+
+    // Hydrangea bushes left & right
+    // Diff 2: Left hydrangea blue vs pink
+    for (const [hx, hy] of [[150, 520], [195, 545], [115, 558]]) {
+      drawFlower(ctx, hx, hy, 32, 6, has(2) ? '#f799c4' : '#7ac6ff', '#ffffff')
+    }
+    // Diff 3: Right hydrangea extra blossom
+    drawFlower(ctx, 845, 520, 34, 6, '#c89eff', '#fff6cc')
+    drawFlower(ctx, 895, 555, 30, 6, '#b584f7', '#fff6cc')
+    if (!has(3)) {
+      drawFlower(ctx, 795, 560, 30, 6, '#d9b8ff', '#fff6cc')
+    }
+
+    // Tulip row bottom
+    const tulipCols = ['#ff6e7f', '#ffd25a', '#ff8fb8', '#ffa45b', '#ff6e7f', '#ffd25a']
+    for (let i = 0; i < tulipCols.length; i++) {
+      const tx = 180 + i * 132
+      // Diff 4: 4th tulip color orange vs purple
+      const col = i === 3 && has(4) ? '#a67cff' : tulipCols[i]
+      ctx.strokeStyle = '#38a869'
+      ctx.lineWidth = 5
+      ctx.beginPath()
+      ctx.moveTo(tx, 740)
+      ctx.lineTo(tx, 650)
+      ctx.stroke()
+      ctx.fillStyle = col
+      ctx.beginPath()
+      ctx.arc(tx, 648, 22, 0, Math.PI)
+      ctx.lineTo(tx - 22, 622)
+      ctx.lineTo(tx - 8, 636)
+      ctx.lineTo(tx, 616)
+      ctx.lineTo(tx + 8, 636)
+      ctx.lineTo(tx + 22, 622)
+      ctx.closePath()
+      ctx.fill()
+    }
+
+    // Butterflies everywhere (5 differences!)
+    // Diff 5: Top-center Monarch butterfly missing
+    if (!has(5)) drawButterfly(ctx, 512, 160, 1.5, '#ff8c38', '#fff0b8', -0.15)
+    // Diff 6: Left-mid Morpho butterfly color blue vs lime
+    drawButterfly(ctx, 315, 290, 1.4, has(6) ? '#84f078' : '#42b8ff', '#ffffff', 0.35)
+    // Diff 7: Right-top butterfly missing
+    if (!has(7)) drawButterfly(ctx, 755, 215, 1.35, '#ff82b8', '#ffe994', -0.4)
+    // Diff 8: Butterfly above right of bench flipped
+    drawButterfly(ctx, 645, 375, 1.25, '#ffd754', '#ffffff', has(8) ? 0.55 : -0.45)
+    // Diff 9: Sun hat on bench missing
+    if (!has(9)) {
+      ctx.fillStyle = '#f2d394'
+      ctx.beginPath()
+      ctx.ellipse(412, 505, 52, 18, -0.08, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.beginPath()
+      ctx.arc(412, 498, 26, Math.PI, 0)
+      ctx.fill()
+      ctx.fillStyle = '#d9596d'
+      ctx.fillRect(387, 490, 50, 8)
+    }
+  }
+
+  // Scene 7: Autumn Tea Garden
+  function renderAutumnTea(ctx, has) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 768)
+    bg.addColorStop(0, '#2b161c')
+    bg.addColorStop(0.55, '#542626')
+    bg.addColorStop(1, '#261412')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Bamboo fence background
+    ctx.fillStyle = '#6e5c3a'
+    for (let x = 40; x < 1024; x += 58) {
+      ctx.fillRect(x, 120, 16, 400)
+    }
+    ctx.fillStyle = '#524328'
+    ctx.fillRect(0, 240, 1024, 16)
+    ctx.fillRect(0, 410, 1024, 16)
+
+    // Hanging paper lanterns top
+    function lantern(x, y, col, stripe) {
+      ctx.strokeStyle = '#221410'
+      ctx.lineWidth = 3
+      ctx.beginPath()
+      ctx.moveTo(x, 0)
+      ctx.lineTo(x, y - 44)
+      ctx.stroke()
+      ctx.fillStyle = col
+      ctx.beginPath()
+      ctx.ellipse(x, y, 42, 48, 0, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.strokeStyle = stripe
+      ctx.lineWidth = 2.5
+      ctx.beginPath()
+      ctx.ellipse(x, y, 22, 48, 0, 0, Math.PI * 2)
+      ctx.stroke()
+      ctx.fillStyle = '#2a1a14'
+      ctx.fillRect(x - 18, y - 50, 36, 9)
+      ctx.fillRect(x - 18, y + 42, 36, 9)
+    }
+    // Diff 0: Left lantern orange vs ivory
+    lantern(220, 130, has(0) ? '#f7eed7' : '#f27844', '#a83c1e')
+    // Diff 1: Center lantern missing
+    if (!has(1)) lantern(512, 112, '#f5a942', '#b8621c')
+    lantern(810, 134, '#e8584a', '#8c221b')
+
+    // Wooden verandah table
+    ctx.fillStyle = '#4a2e20'
+    ctx.fillRect(0, 505, 1024, 263)
+    ctx.fillStyle = '#633f2c'
+    roundRect(ctx, 180, 540, 664, 175, 16)
+    ctx.fill()
+
+    // Ceramic Teapot (Diff 2: teapot color jade vs dark crimson)
+    ctx.save()
+    ctx.translate(455, 595)
+    ctx.fillStyle = has(2) ? '#9e353d' : '#3d8a7a'
+    ctx.beginPath()
+    ctx.ellipse(0, 0, 68, 52, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = '#241812'
+    ctx.lineWidth = 9
+    ctx.beginPath()
+    ctx.arc(0, -34, 52, Math.PI, 0)
+    ctx.stroke()
+    ctx.fillStyle = has(2) ? '#b84850' : '#4fa694'
+    ctx.beginPath()
+    ctx.moveTo(58, -10)
+    ctx.lineTo(106, -34)
+    ctx.lineTo(102, -16)
+    ctx.lineTo(62, 12)
+    ctx.closePath()
+    ctx.fill()
+    ctx.beginPath()
+    ctx.arc(0, -54, 14, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.restore()
+
+    // Steam rising from teapot (Diff 3: steam missing)
+    if (!has(3)) {
+      ctx.strokeStyle = 'rgba(255, 245, 232, 0.55)'
+      ctx.lineWidth = 4
+      for (let i = -1; i <= 1; i++) {
+        ctx.beginPath()
+        ctx.moveTo(558 + i * 14, 550)
+        ctx.quadraticCurveTo(548 + i * 14, 515, 566 + i * 14, 480)
+        ctx.stroke()
+      }
+    }
+
+    // Two teacups right (Diff 4: second teacup missing)
+    function cup(x, y, col) {
+      ctx.fillStyle = col
+      ctx.beginPath()
+      ctx.arc(x, y, 28, 0, Math.PI)
+      ctx.closePath()
+      ctx.fill()
+      ctx.fillStyle = '#c8e082'
+      ctx.beginPath()
+      ctx.ellipse(x, y, 24, 7, 0, 0, Math.PI * 2)
+      ctx.fill()
+    }
+    cup(645, 622, '#e6d8c3')
+    if (!has(4)) cup(732, 646, '#e6d8c3')
+
+    // Plate of wagashi sweets bottom-left of tray (Diff 5: sweet color pink vs matcha)
+    ctx.fillStyle = '#2b2421'
+    ctx.beginPath()
+    ctx.ellipse(295, 646, 64, 28, 0, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = has(5) ? '#7ec468' : '#f294a8'
+    ctx.beginPath()
+    ctx.arc(282, 636, 18, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.fillStyle = '#f5d47a'
+    ctx.beginPath()
+    ctx.arc(315, 642, 16, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Bonsai tree left (Diff 6: bonsai pot color navy vs terracotta)
+    drawPot(ctx, 130, 448, 128, 56, has(6) ? '#b85a3a' : '#2d4b6e', '#3d5e85')
+    ctx.strokeStyle = '#5c3c29'
+    ctx.lineWidth = 14
+    ctx.beginPath()
+    ctx.moveTo(130, 444)
+    ctx.quadraticCurveTo(105, 385, 145, 335)
+    ctx.stroke()
+    for (const [cx, cy, r] of [[105, 345, 42], [155, 315, 48], [190, 355, 36]]) {
+      ctx.fillStyle = '#d94c38'
+      ctx.beginPath()
+      ctx.arc(cx, cy, r, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Maple branch top-right (Diff 7: golden maple leaf cluster)
+    ctx.strokeStyle = '#3d2219'
+    ctx.lineWidth = 10
+    ctx.beginPath()
+    ctx.moveTo(1024, 270)
+    ctx.quadraticCurveTo(860, 295, 740, 340)
+    ctx.stroke()
+    drawFlower(ctx, 885, 290, 34, 5, '#e64c35', '#b82e1d')
+    drawFlower(ctx, 790, 326, 30, 5, has(7) ? '#f7c848' : '#e64c35', '#b82e1d')
+
+    // Falling maple leaves (Diff 8: leaf near center-left missing)
+    if (!has(8)) drawFlower(ctx, 355, 330, 24, 5, '#f26a3d', '#c93e1a', 0.4)
+    // Diff 9: Golden bell chime top-left missing
+    if (!has(9)) {
+      ctx.fillStyle = '#8ad4e8'
+      ctx.beginPath()
+      ctx.arc(92, 165, 22, 0, Math.PI * 2)
+      ctx.fill()
+      ctx.fillStyle = '#f25c5c'
+      ctx.fillRect(84, 192, 16, 56)
+    }
+  }
+
+  // Scene 8: Nocturnal Bioluminescent Dome
+  function renderBiolumDome(ctx, has) {
+    const bg = ctx.createLinearGradient(0, 0, 0, 768)
+    bg.addColorStop(0, '#04091a')
+    bg.addColorStop(0.55, '#0b1e36')
+    bg.addColorStop(1, '#071424')
+    ctx.fillStyle = bg
+    ctx.fillRect(0, 0, 1024, 768)
+
+    // Starry sky inside glass dome
+    const rnd = mulberry32(808)
+    ctx.fillStyle = '#e8f7ff'
+    for (let i = 0; i < 65; i++) {
+      const sx = rnd() * 1024
+      const sy = rnd() * 420
+      const sr = 0.8 + rnd() * 2.2
+      ctx.beginPath()
+      ctx.arc(sx, sy, sr, 0, Math.PI * 2)
+      ctx.fill()
+    }
+
+    // Geodesic dome lines
+    ctx.strokeStyle = 'rgba(130, 225, 245, 0.22)'
+    ctx.lineWidth = 3
+    ctx.beginPath()
+    ctx.arc(512, 470, 445, Math.PI, 0)
+    ctx.stroke()
+    for (let a = 0; a <= 6; a++) {
+      const ang = Math.PI + (a * Math.PI) / 6
+      ctx.beginPath()
+      ctx.moveTo(512, 470)
+      ctx.lineTo(512 + Math.cos(ang) * 445, 470 + Math.sin(ang) * 445)
+      ctx.stroke()
+    }
+
+    // Pedestal floor
+    ctx.fillStyle = '#0d2238'
+    ctx.fillRect(0, 520, 1024, 248)
+
+    // Glowing moonflowers center (Diff 0: center flower cyan vs magenta)
+    const glow = ctx.createRadialGradient(512, 360, 10, 512, 360, 175)
+    glow.addColorStop(0, has(0) ? 'rgba(245, 110, 210, 0.45)' : 'rgba(90, 245, 235, 0.45)')
+    glow.addColorStop(1, 'rgba(90, 245, 235, 0)')
+    ctx.fillStyle = glow
+    ctx.beginPath()
+    ctx.arc(512, 360, 175, 0, Math.PI * 2)
+    ctx.fill()
+
+    drawPot(ctx, 512, 500, 148, 86, '#1a3854', '#2b557a')
+    ctx.strokeStyle = '#33a8a8'
+    ctx.lineWidth = 6
+    ctx.beginPath()
+    ctx.moveTo(512, 496)
+    ctx.lineTo(512, 340)
+    ctx.stroke()
+    drawFlower(ctx, 512, 340, 54, 7, has(0) ? '#ff8ee2' : '#7ef9f2', '#ffffff')
+    // Diff 1: Left moonflower bud missing
+    if (!has(1)) drawFlower(ctx, 418, 415, 32, 6, '#96f7ff', '#ffffff')
+    // Diff 2: Right moonflower bud color gold vs cyan
+    drawFlower(ctx, 608, 412, 32, 6, has(2) ? '#ffe278' : '#96f7ff', '#ffffff')
+
+    // Crystal cluster left (Diff 3: tall crystal missing)
+    ctx.fillStyle = '#5ce6ff'
+    ctx.beginPath()
+    ctx.moveTo(150, 575)
+    ctx.lineTo(175, 445)
+    ctx.lineTo(205, 575)
+    ctx.closePath()
+    ctx.fill()
+    ctx.fillStyle = '#82a8ff'
+    ctx.beginPath()
+    ctx.moveTo(195, 575)
+    ctx.lineTo(235, 475)
+    ctx.lineTo(255, 575)
+    ctx.closePath()
+    ctx.fill()
+    if (!has(3)) {
+      ctx.fillStyle = '#b38eff'
+      ctx.beginPath()
+      ctx.moveTo(118, 575)
+      ctx.lineTo(132, 495)
+      ctx.lineTo(156, 575)
+      ctx.closePath()
+      ctx.fill()
+    }
+
+    // Crystal cluster right (Diff 4: color violet vs emerald)
+    ctx.fillStyle = has(4) ? '#5cf2a8' : '#b278ff'
+    ctx.beginPath()
+    ctx.moveTo(790, 575)
+    ctx.lineTo(825, 430)
+    ctx.lineTo(860, 575)
+    ctx.closePath()
+    ctx.fill()
+
+    // Firefly jars on floor (Diff 5: left jar lit vs dark)
+    function jar(x, y, lit) {
+      ctx.fillStyle = 'rgba(200, 240, 255, 0.16)'
+      roundRect(ctx, x - 26, y - 64, 52, 64, 12)
+      ctx.fill()
+      ctx.strokeStyle = 'rgba(180, 235, 255, 0.5)'
+      ctx.lineWidth = 2.5
+      ctx.stroke()
+      if (lit) {
+        ctx.fillStyle = '#fff08a'
+        ctx.beginPath()
+        ctx.arc(x - 6, y - 34, 5, 0, Math.PI * 2)
+        ctx.arc(x + 8, y - 22, 4, 0, Math.PI * 2)
+        ctx.arc(x, y - 46, 3.5, 0, Math.PI * 2)
+        ctx.fill()
+      }
+    }
+    jar(318, 650, !has(5))
+    // Diff 6: right jar missing
+    if (!has(6)) jar(710, 655, true)
+
+    // Luminous moths top (Diff 7: left moth missing)
+    if (!has(7)) drawButterfly(ctx, 275, 215, 1.35, '#8ef7ff', '#ffffff', 0.2)
+    // Diff 8: right moth color gold vs lilac
+    drawButterfly(ctx, 765, 225, 1.35, has(8) ? '#d69cff' : '#ffe37a', '#ffffff', -0.25)
+
+    // Shooting star top-center (Diff 9: shooting star missing)
+    if (!has(9)) {
+      const sg = ctx.createLinearGradient(440, 95, 580, 145)
+      sg.addColorStop(0, 'rgba(255,255,255,0)')
+      sg.addColorStop(1, '#ffffff')
+      ctx.strokeStyle = sg
+      ctx.lineWidth = 4
+      ctx.beginPath()
+      ctx.moveTo(440, 95)
+      ctx.lineTo(580, 145)
+      ctx.stroke()
+      ctx.fillStyle = '#ffffff'
+      ctx.beginPath()
+      ctx.arc(580, 145, 5, 0, Math.PI * 2)
+      ctx.fill()
+    }
+  }
+
+  const SCENES = [
+    {
+      id: 'conservatory',
+      title: '유리 온실의 아침',
+      desc: '아침 햇살이 스며드는 빅토리아 양식 온실에서 미세한 변화를 찾아보세요.',
+      render: renderConservatory,
+      differences: [
+        { x: 512, y: 118, r: 50, label: '스테인드글라스 장미창 색' },
+        { x: 210, y: 252, r: 46, label: '매달린 화분의 덩굴' },
+        { x: 830, y: 207, r: 46, label: '황동 랜턴의 불빛' },
+        { x: 210, y: 440, r: 54, label: '몬스테라 화분 색상' },
+        { x: 432, y: 435, r: 54, label: '황동 물뿌리개 방향' },
+        { x: 682, y: 336, r: 40, label: '난초 꽃송이 개수' },
+        { x: 892, y: 316, r: 42, label: '고사리 위의 황금 나비' },
+        { x: 355, y: 215, r: 44, label: '날아가는 나비 색상' },
+        { x: 340, y: 538, r: 46, label: '책 더미 맨 위의 붉은 책' },
+        { x: 652, y: 684, r: 44, label: '고양이 목의 방울' },
+      ],
+    },
+    {
+      id: 'lotus-pond',
+      title: '연못의 수련 정원',
+      desc: '고요한 연못 위 수련과 비단잉어 사이에 숨어 있는 차이를 발견하세요.',
+      render: renderLotusPond,
+      differences: [
+        { x: 259, y: 64, r: 46, label: '나무 데크 위의 등불' },
+        { x: 883, y: 156, r: 44, label: '석등 안의 불빛' },
+        { x: 465, y: 395, r: 50, label: '중앙의 작은 연잎' },
+        { x: 205, y: 305, r: 48, label: '왼쪽 수련 꽃 색상' },
+        { x: 265, y: 580, r: 46, label: '아래쪽 분홍 수련' },
+        { x: 565, y: 590, r: 46, label: '오른쪽 아래 수련 색상' },
+        { x: 435, y: 495, r: 54, label: '주황 비단잉어의 방향' },
+        { x: 755, y: 620, r: 52, label: '오른쪽 비단잉어 색상' },
+        { x: 505, y: 125, r: 44, label: '물 위의 잠자리' },
+        { x: 795, y: 385, r: 44, label: '연잎 위의 청개구리' },
+      ],
+    },
+    {
+      id: 'apothecary',
+      title: '허브 약초사의 책상',
+      desc: '향긋한 라벤더와 유리 약병이 가득한 약초사의 작업대를 살펴보세요.',
+      render: renderApothecary,
+      differences: [
+        { x: 165, y: 170, r: 48, label: '왼쪽 첫 번째 약병 색상' },
+        { x: 385, y: 80, r: 42, label: '세 번째 약병 코르크 마개' },
+        { x: 895, y: 135, r: 50, label: '오른쪽 끝 라벤더 다발' },
+        { x: 190, y: 345, r: 50, label: '중간 선반 발광 약병' },
+        { x: 495, y: 315, r: 56, label: '황동 천칭 저울의 기울기' },
+        { x: 827, y: 352, r: 42, label: '테라리움 안의 버섯' },
+        { x: 412, y: 645, r: 48, label: '스케치북 속 꽃 색깔' },
+        { x: 185, y: 585, r: 46, label: '돌절구의 절굿공이' },
+        { x: 814, y: 516, r: 44, label: '밀랍 양초의 불꽃' },
+        { x: 912, y: 635, r: 48, label: '깃털 펜의 색상' },
+      ],
+    },
+    {
+      id: 'mushroom-glade',
+      title: '버섯 요정의 숲길',
+      desc: '달빛과 반딧불이가 반짝이는 신비로운 버섯 숲속을 탐색해 보세요.',
+      render: renderMushroomGlade,
+      differences: [
+        { x: 845, y: 118, r: 52, label: '밤하늘의 달 모양' },
+        { x: 220, y: 405, r: 62, label: '거대 버섯 갓의 색상' },
+        { x: 355, y: 565, r: 48, label: '작은 주황 버섯' },
+        { x: 690, y: 415, r: 56, label: '푸른 버섯의 반점 색상' },
+        { x: 860, y: 505, r: 52, label: '오른쪽 버섯 갓 색상' },
+        { x: 175, y: 185, r: 48, label: '나뭇가지 위의 부엉이' },
+        { x: 512, y: 235, r: 46, label: '중앙의 황금 반딧불이' },
+        { x: 132, y: 648, r: 44, label: '고사리 위의 노란 꽃' },
+        { x: 652, y: 670, r: 44, label: '이끼 돌 위의 달팽이' },
+        { x: 412, y: 115, r: 46, label: '발광 덩굴 열매 색상' },
+      ],
+    },
+    {
+      id: 'cactus-pavilion',
+      title: '선인장 사막 온실',
+      desc: '따뜻한 테라코타 아치 아래 피어난 사막 식물들의 차이를 찾아보세요.',
+      render: renderCactusPavilion,
+      differences: [
+        { x: 512, y: 175, r: 56, label: '사막 태양의 크기' },
+        { x: 274, y: 335, r: 48, label: '사와로 선인장 오른쪽 팔' },
+        { x: 214, y: 230, r: 42, label: '선인장 꼭대기 꽃' },
+        { x: 395, y: 572, r: 48, label: '화분 무늬 띠 색상' },
+        { x: 668, y: 405, r: 46, label: '부채선인장 오른쪽 잎' },
+        { x: 828, y: 390, r: 54, label: '기둥 선인장 색상' },
+        { x: 315, y: 262, r: 42, label: '마크라메 화분 술 장식' },
+        { x: 512, y: 692, r: 56, label: '러그 다이아몬드 문양 색' },
+        { x: 182, y: 668, r: 48, label: '모래 위의 사막 도마뱀' },
+        { x: 785, y: 172, r: 48, label: '하늘을 나는 새의 수' },
+      ],
+    },
+    {
+      id: 'butterfly-pavilion',
+      title: '나비의 화원',
+      desc: '수국과 튤립 사이를 춤추는 나비 정원에서 달라진 부분을 찾아보세요.',
+      render: renderButterflyPavilion,
+      differences: [
+        { x: 512, y: 478, r: 56, label: '정원 벤치 색상' },
+        { x: 155, y: 195, r: 54, label: '매달린 황금 새장' },
+        { x: 155, y: 540, r: 54, label: '왼쪽 수국 꽃 색상' },
+        { x: 795, y: 560, r: 44, label: '오른쪽 수국 꽃송이' },
+        { x: 576, y: 635, r: 44, label: '네 번째 튤립 색상' },
+        { x: 512, y: 160, r: 48, label: '중앙 상단 제왕나비' },
+        { x: 315, y: 290, r: 48, label: '왼쪽 날아가는 나비 색' },
+        { x: 755, y: 215, r: 48, label: '오른쪽 상단 분홍 나비' },
+        { x: 645, y: 375, r: 44, label: '벤치 위 노란 나비 각도' },
+        { x: 412, y: 500, r: 48, label: '벤치 위의 밀짚모자' },
+      ],
+    },
+    {
+      id: 'autumn-tea',
+      title: '단풍 찻집 정원',
+      desc: '붉은 단풍과 따뜻한 찻잔이 어우러진 가을 정원의 변화를 살펴보세요.',
+      render: renderAutumnTea,
+      differences: [
+        { x: 220, y: 130, r: 50, label: '왼쪽 종이 등불 색상' },
+        { x: 512, y: 112, r: 50, label: '가운데 매달린 등불' },
+        { x: 455, y: 595, r: 58, label: '도자기 찻주전자 색상' },
+        { x: 558, y: 515, r: 46, label: '주전자에서 피어오르는 김' },
+        { x: 732, y: 646, r: 44, label: '오른쪽 두 번째 찻잔' },
+        { x: 282, y: 636, r: 44, label: '접시 위의 화과자 색상' },
+        { x: 130, y: 472, r: 52, label: '분재 화분 색상' },
+        { x: 790, y: 326, r: 46, label: '단풍나무 잎 색상' },
+        { x: 355, y: 330, r: 44, label: '떨어지는 단풍잎' },
+        { x: 92, y: 195, r: 48, label: '왼쪽 상단 풍경 종' },
+      ],
+    },
+    {
+      id: 'biolum-dome',
+      title: '야간 발광 온실',
+      desc: '별빛이 내려앉은 밤의 유리 돔에서 은은하게 빛나는 차이를 찾아보세요.',
+      render: renderBiolumDome,
+      differences: [
+        { x: 512, y: 340, r: 56, label: '중앙 달빛꽃 색상' },
+        { x: 418, y: 415, r: 44, label: '왼쪽 달빛꽃 봉오리' },
+        { x: 608, y: 412, r: 44, label: '오른쪽 달빛꽃 색상' },
+        { x: 136, y: 535, r: 46, label: '왼쪽 보라색 수정 기둥' },
+        { x: 825, y: 505, r: 54, label: '오른쪽 수정 기둥 색상' },
+        { x: 318, y: 618, r: 46, label: '왼쪽 반딧불이 병 불빛' },
+        { x: 710, y: 622, r: 46, label: '오른쪽 반딧불이 유리병' },
+        { x: 275, y: 215, r: 48, label: '왼쪽 발광 나방' },
+        { x: 765, y: 225, r: 48, label: '오른쪽 발광 나방 색상' },
+        { x: 520, y: 125, r: 50, label: '밤하늘의 별똥별' },
+      ],
+    },
+  ]
+
+  function renderSceneToCanvas(canvas, scene, isAltered, activeCount) {
+    const ctx = canvas.getContext('2d')
+    ctx.clearRect(0, 0, 1024, 768)
+    const has = (idx) => isAltered && idx < activeCount
+    scene.render(ctx, has)
+    // Subtle vignette for illustration polish
+    const vig = ctx.createRadialGradient(512, 384, 340, 512, 384, 650)
+    vig.addColorStop(0, 'rgba(0,0,0,0)')
+    vig.addColorStop(1, 'rgba(4, 12, 10, 0.34)')
+    ctx.fillStyle = vig
+    ctx.fillRect(0, 0, 1024, 768)
+  }
+
+  return { SCENES, renderSceneToCanvas }
+})
+
+;
+'use strict'
+
+;(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory()
+  } else {
+    root.BotanicaEngine = factory()
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  const DEFAULT_CONFIG = {
+    defaultMode: 'normal',
+    modes: [
+      { id: 'easy', label: '쉬움', differences: 5, hints: 3, seconds: 75, missPenaltySec: 3 },
+      { id: 'normal', label: '보통', differences: 7, hints: 2, seconds: 95, missPenaltySec: 4 },
+      { id: 'hard', label: '어려움', differences: 10, hints: 1, seconds: 120, missPenaltySec: 5 },
+    ],
+  }
+
+  function createEngine(config = DEFAULT_CONFIG, scenes = []) {
+    const cfg = config && config.modes ? config : DEFAULT_CONFIG
+    let state = null
+
+    function getMode(id) {
+      return cfg.modes.find((m) => m.id === id) || cfg.modes[0]
+    }
+
+    function newGame({ sceneIndex = 0, modeId = cfg.defaultMode, timed = false, now = Date.now() } = {}) {
+      const safeIndex = scenes.length ? ((sceneIndex % scenes.length) + scenes.length) % scenes.length : 0
+      const scene = scenes[safeIndex] || { id: 'scene-0', differences: [] }
+      const mode = getMode(modeId)
+      const count = Math.min(mode.differences, scene.differences.length)
+      const activeDiffs = scene.differences.slice(0, count).map((d, idx) => ({
+        ...d,
+        index: idx,
+        found: false,
+      }))
+
+      state = {
+        sceneIndex: safeIndex,
+        sceneId: scene.id,
+        modeId: mode.id,
+        modeLabel: mode.label,
+        timed: !!timed,
+        started: false,
+        paused: false,
+        won: false,
+        lost: false,
+        differences: activeDiffs,
+        foundCount: 0,
+        totalDiffs: activeDiffs.length,
+        hintsLeft: mode.hints,
+        hintsUsed: 0,
+        clicks: 0,
+        misses: 0,
+        score: 0,
+        combo: 0,
+        bestCombo: 0,
+        elapsedMs: 0,
+        limitMs: mode.seconds * 1000,
+        missPenaltyMs: (mode.missPenaltySec || 3) * 1000,
+        lastTickAt: now,
+        hintTargetIndex: null,
+        hintUntil: 0,
+      }
+      return snapshot(now)
+    }
+
+    function advanceClock(now) {
+      if (!state || !state.started || state.paused || state.won || state.lost) {
+        if (state) state.lastTickAt = now
+        return
+      }
+      const dt = Math.max(0, now - state.lastTickAt)
+      state.elapsedMs += dt
+      state.lastTickAt = now
+      if (state.timed && state.elapsedMs >= state.limitMs) {
+        state.elapsedMs = state.limitMs
+        state.lost = true
+      }
+    }
+
+    function start(now = Date.now()) {
+      if (!state) return null
+      if (!state.started && !state.won && !state.lost) {
+        state.started = true
+        state.paused = false
+        state.lastTickAt = now
+      }
+      return snapshot(now)
+    }
+
+    function togglePause(force, now = Date.now()) {
+      if (!state || !state.started || state.won || state.lost) return snapshot(now)
+      advanceClock(now)
+      const next = typeof force === 'boolean' ? force : !state.paused
+      state.paused = next
+      state.lastTickAt = now
+      return snapshot(now)
+    }
+
+    function clickAt(x, y, now = Date.now()) {
+      if (!state || !state.started || state.paused || state.won || state.lost) {
+        return { hit: false, ignored: true, state: snapshot(now) }
+      }
+      advanceClock(now)
+      if (state.lost) return { hit: false, ignored: true, state: snapshot(now) }
+
+      state.clicks += 1
+
+      let matched = null
+      let bestDist = Infinity
+      for (const d of state.differences) {
+        if (d.found) continue
+        const dx = x - d.x
+        const dy = y - d.y
+        const dist = Math.hypot(dx, dy)
+        const hitRadius = Math.max(d.r || 38, 36)
+        if (dist <= hitRadius && dist < bestDist) {
+          bestDist = dist
+          matched = d
+        }
+      }
+
+      if (matched) {
+        matched.found = true
+        state.foundCount += 1
+        state.combo += 1
+        if (state.combo > state.bestCombo) state.bestCombo = state.combo
+        const points = Math.min(350, 120 + (state.combo - 1) * 45)
+        state.score += points
+        let bonusSec = 0
+        if (state.timed && state.combo >= 2) {
+          bonusSec = 5
+          state.limitMs += bonusSec * 1000
+        }
+        if (state.hintTargetIndex === matched.index) {
+          state.hintTargetIndex = null
+          state.hintUntil = 0
+        }
+        if (state.foundCount >= state.totalDiffs) {
+          state.won = true
+          // Accuracy & speed bonus
+          const acc = state.clicks > 0 ? state.foundCount / state.clicks : 1
+          state.score += Math.round(acc * 250)
+          if (state.timed) {
+            const remSec = Math.max(0, Math.floor((state.limitMs - state.elapsedMs) / 1000))
+            state.score += remSec * 8
+          }
+        }
+        return {
+          hit: true,
+          diff: { ...matched },
+          points,
+          bonusSec,
+          won: state.won,
+          state: snapshot(now),
+        }
+      } else {
+        state.misses += 1
+        state.combo = 0
+        let penaltySec = 0
+        if (state.timed) {
+          penaltySec = Math.round(state.missPenaltyMs / 1000)
+          state.elapsedMs = Math.min(state.limitMs, state.elapsedMs + state.missPenaltyMs)
+          if (state.elapsedMs >= state.limitMs) {
+            state.lost = true
+          }
+        }
+        return {
+          hit: false,
+          x,
+          y,
+          penaltySec,
+          lost: state.lost,
+          state: snapshot(now),
+        }
+      }
+    }
+
+    function useHint(now = Date.now()) {
+      if (!state || !state.started || state.paused || state.won || state.lost) {
+        return { ok: false, state: snapshot(now) }
+      }
+      advanceClock(now)
+      if (state.lost || state.hintsLeft <= 0) {
+        return { ok: false, state: snapshot(now) }
+      }
+      const unfound = state.differences.find((d) => !d.found)
+      if (!unfound) return { ok: false, state: snapshot(now) }
+      state.hintsLeft -= 1
+      state.hintsUsed += 1
+      state.combo = 0
+      state.hintTargetIndex = unfound.index
+      state.hintUntil = now + 4000
+      return { ok: true, diff: { ...unfound }, state: snapshot(now) }
+    }
+
+    function tick(now = Date.now()) {
+      advanceClock(now)
+      return snapshot(now)
+    }
+
+    function accuracy() {
+      if (!state || state.clicks === 0) return 100
+      return Math.round((state.foundCount / state.clicks) * 100)
+    }
+
+    function stars() {
+      if (!state || !state.won) return 0
+      const acc = accuracy()
+      if (acc >= 88 && state.hintsUsed === 0) return 3
+      if (acc >= 70) return 2
+      return 1
+    }
+
+    function snapshot(now = Date.now()) {
+      if (!state) return null
+      const remainingMs = state.timed ? Math.max(0, state.limitMs - state.elapsedMs) : 0
+      return {
+        ...state,
+        differences: state.differences.map((d) => ({ ...d })),
+        accuracy: accuracy(),
+        stars: stars(),
+        remainingMs,
+        hintActive: state.hintTargetIndex !== null && now < state.hintUntil,
+      }
+    }
+
+    return {
+      config: cfg,
+      newGame,
+      start,
+      togglePause,
+      clickAt,
+      useHint,
+      tick,
+      snapshot,
+    }
+  }
+
+  function rankRecords(records, nextRecord) {
+    const list = nextRecord ? [nextRecord, ...records] : [...records]
+    list.sort((a, b) => {
+      if (a.score !== b.score) return b.score - a.score
+      if (a.elapsedMs !== b.elapsedMs) return a.elapsedMs - b.elapsedMs
+      return b.accuracy - a.accuracy
+    })
+    const counts = {}
+    const out = []
+    for (const r of list) {
+      const key = `${r.modeId}:${r.timed ? 'rush' : 'classic'}`
+      counts[key] = (counts[key] || 0) + 1
+      if (counts[key] <= 10) out.push(r)
+    }
+    return out
+  }
+
+  return { createEngine, rankRecords, DEFAULT_CONFIG }
+})
+
+;
+'use strict'
+
+;(function () {
+  const $ = (s) => document.querySelector(s)
+  const paths = {
+    leaf: 'M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z M5 19l9-9',
+    bolt: 'M14 2 4 14h7l-1 8 10-13h-7Z',
+    book: 'M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    star: 'M12 2 15 9 22 10 17 15 18 22 12 18 6 22 7 15 2 10 9 9Z',
+    cup: 'M7 3h10v6a5 5 0 0 1-10 0z M7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5m-4 2v6m-5 1h10',
+    gear: 'M10 2h4l.6 2.6 2 .9 2.3-1.3 2.8 4-2 1.8v3.6l2 1.9-2.8 4-2.6-1.2-1.9.8L14 22h-4l-.6-2.9-2-.8-2.4 1.2-2.7-4 2-2V10l-2-1.8 2.7-4 2.4 1.3 2-.9z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',
+    search: 'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z M21 21l-4.3-4.3',
+    time: 'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0 M12 7v5l3 2',
+    target: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+    check: 'M20 6 9 17l-5-5',
+    reset: 'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+    eye: 'M2 12Q12-3 22 12 12 27 2 12z M15 12a3 3 0 1 0-6 0 3 3 0 1 0 6 0',
+    pause: 'M7 5h3v14H7z M15 5h3v14h-3z',
+    play: 'M7 4l13 8-13 8V4Z',
+    chevLeft: 'M15 18l-6-6 6-6',
+    chevRight: 'M9 18l6-6-6-6',
+    close: 'M6 6l12 12M18 6 6 18',
+  }
+
+  function icon(name) {
+    return (
+      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+      (paths[name] || '') +
+      '"/></svg>'
+    )
+  }
+
+  document.querySelectorAll('[data-icon]').forEach((el) => {
+    el.insertAdjacentHTML('afterbegin', icon(el.dataset.icon))
+  })
+
+  const STORAGE_KEY = 'botanica_find_v1'
+  let store = {
+    prefs: {
+      music: true,
+      sfx: true,
+      loupe: true,
+      reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      autoPause: true,
+      modeId: 'normal',
+      timed: false,
+      sceneIndex: 0,
+    },
+    records: [],
+    cleared: {},
+  }
+
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY)
+      if (raw) {
+        const parsed = JSON.parse(raw)
+        if (parsed && typeof parsed === 'object') {
+          store.prefs = { ...store.prefs, ...(parsed.prefs || {}) }
+          store.records = Array.isArray(parsed.records) ? parsed.records : []
+          store.cleared = parsed.cleared && typeof parsed.cleared === 'object' ? parsed.cleared : {}
+        }
+      }
+    } catch {}
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store))
+    } catch {}
+    if (location.protocol.startsWith('http')) {
+      fetch('/api/state', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(store),
+      }).catch(() => {})
+    }
+  }
+
+  async function hydrateFromHost() {
+    if (!location.protocol.startsWith('http')) return
+    try {
+      const res = await fetch('/api/state')
+      if (!res.ok) return
+      const remote = await res.json()
+      if (remote && typeof remote === 'object' && remote.prefs) {
+        store.prefs = { ...store.prefs, ...remote.prefs }
+        if (Array.isArray(remote.records) && remote.records.length >= store.records.length) {
+          store.records = remote.records
+        }
+        store.cleared = { ...store.cleared, ...(remote.cleared || {}) }
+        applyPrefs()
+        renderSceneDots()
+      }
+    } catch {}
+  }
+
+  loadLocal()
+
+  const SCENES = window.BotanicaScenes.SCENES
+  const renderSceneToCanvas = window.BotanicaScenes.renderSceneToCanvas
+  const cfg = window.__BOTANICA_CONFIG__ || window.BotanicaEngine.DEFAULT_CONFIG
+  const engine = window.BotanicaEngine.createEngine(cfg, SCENES)
+  const audio = window.BotanicaAudio
+
+  const canvasLeft = $('#canvasLeft')
+  const canvasRight = $('#canvasRight')
+  const overlayLeft = $('#overlayLeft')
+  const overlayRight = $('#overlayRight')
+  const loupeLeft = $('#loupeLeft')
+  const loupeRight = $('#loupeRight')
+  const stage = $('#stage')
+  const popup = $('#popup')
+  const modalContent = $('#content')
+
+  let state = null
+  let hoverPos = null
+  let wrongMarks = [] // {x, y, until}
+  let particles = []
+  let toastTimer = null
+  let rewardTimer = null
+  let endHandled = false
+
+  function fmtTime(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000))
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0')
+  }
+
+  function toast(msg) {
+    clearTimeout(toastTimer)
+    const el = $('#message')
+    el.textContent = msg
+    el.style.display = 'block'
+    toastTimer = setTimeout(() => (el.style.display = 'none'), 2600)
+  }
+
+  function showReward(msg) {
+    clearTimeout(rewardTimer)
+    const el = $('#reward')
+    el.textContent = msg
+    el.style.display = 'block'
+    rewardTimer = setTimeout(() => (el.style.display = 'none'), 1900)
+  }
+
+  function applyPrefs() {
+    document.body.classList.toggle('reduced', !!store.prefs.reduced)
+    audio.setMusic(store.prefs.music)
+    audio.setSfx(store.prefs.sfx)
+    $('#loupeBtn').setAttribute('aria-pressed', String(!!store.prefs.loupe))
+    $('#loupePair').classList.toggle('hidden', !store.prefs.loupe)
+  }
+
+  function buildModeTabs() {
+    const el = $('#modes')
+    el.replaceChildren()
+    for (const m of cfg.modes) {
+      const b = document.createElement('button')
+      b.textContent = m.label
+      b.title = `${m.differences}곳 · 힌트 ${m.hints}회`
+      b.dataset.mode = m.id
+      b.onclick = () => {
+        audio.unlock()
+        audio.click()
+        store.prefs.modeId = m.id
+        saveStore()
+        setupGame()
+      }
+      el.append(b)
+    }
+  }
+
+  function renderSceneDots() {
+    const wrap = $('#sceneDots')
+    wrap.replaceChildren()
+    SCENES.forEach((sc, idx) => {
+      const dot = document.createElement('span')
+      if (state && state.sceneIndex === idx) dot.classList.add('active')
+      else if (store.cleared[sc.id]) dot.classList.add('cleared')
+      dot.title = sc.title
+      dot.onclick = () => {
+        audio.unlock()
+        audio.click()
+        store.prefs.sceneIndex = idx
+        saveStore()
+        setupGame()
+      }
+      wrap.append(dot)
+    })
+  }
+
+  function setupGame() {
+    endHandled = false
+    wrongMarks = []
+    state = engine.newGame({
+      sceneIndex: store.prefs.sceneIndex,
+      modeId: store.prefs.modeId,
+      timed: store.prefs.timed,
+      now: Date.now(),
+    })
+    const scene = SCENES[state.sceneIndex]
+    renderSceneToCanvas(canvasLeft, scene, false, state.totalDiffs)
+    renderSceneToCanvas(canvasRight, scene, true, state.totalDiffs)
+
+    $('#sceneNumber').textContent = `SCENE ${String(state.sceneIndex + 1).padStart(2, '0')} / ${String(SCENES.length).padStart(2, '0')}`
+    $('#sceneTitle').textContent = scene.title
+    $('#sceneDesc').textContent = scene.desc
+    $('#overlaySceneTitle').textContent = scene.title
+    $('#overlayMeta').textContent =
+      `${state.modeLabel} · ${state.totalDiffs}곳 찾기 · 힌트 ${state.hintsLeft}회` +
+      (state.timed ? ` · ${Math.round(state.limitMs / 1000)}초` : '')
+
+    $('#classic').setAttribute('aria-pressed', String(!state.timed))
+    $('#rush').setAttribute('aria-pressed', String(state.timed))
+    document.querySelectorAll('#modes button').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === state.modeId))
+    })
+
+    stage.classList.add('locked')
+    $('#startOverlay').classList.remove('hidden')
+    $('#pauseOverlay').classList.add('hidden')
+    $('#guide').textContent = '난이도를 고르고 게임 시작을 눌러 주세요.'
+    renderSceneDots()
+    syncHUD()
+    drawOverlays()
+  }
+
+  function startGame() {
+    audio.unlock()
+    audio.click()
+    state = engine.start(Date.now())
+    stage.classList.remove('locked')
+    $('#startOverlay').classList.add('hidden')
+    $('#pauseOverlay').classList.add('hidden')
+    $('#guide').textContent = '양쪽 그림을 비교해 다른 부분을 찾아보세요!'
+    audio.setPaused(false)
+    syncHUD()
+  }
+
+  function syncHUD() {
+    if (!state) return
+    $('#score').textContent = String(state.score)
+    $('#chain').textContent = `콤보 ×${state.combo}`
+    $('#foundCount').textContent = `${state.foundCount} / ${state.totalDiffs}`
+    $('#accuracy').textContent = `${state.accuracy}%`
+    $('#hintsLeft').textContent = String(state.hintsLeft)
+    $('#hintBtn').disabled = !state.started || state.paused || state.won || state.lost || state.hintsLeft <= 0
+    $('#pauseBtn').disabled = !state.started || state.won || state.lost
+
+    const displayMs = state.timed ? Math.ceil(state.remainingMs / 1000) * 1000 : state.elapsedMs
+    $('#clock').textContent = fmtTime(displayMs)
+
+    const urgent = state.timed && state.started && !state.paused && !state.won && !state.lost && state.remainingMs <= 15000
+    document.body.classList.toggle('urgent', urgent)
+
+    const pct = state.timed
+      ? (state.remainingMs / Math.max(1, state.limitMs)) * 100
+      : (state.foundCount / Math.max(1, state.totalDiffs)) * 100
+    $('#fill').style.width = `${Math.max(0, Math.min(100, pct))}%`
+  }
+
+  function spawnParticles(clientX, clientY, color = '#8ff0c2', count = 20) {
+    if (store.prefs.reduced) return
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4
+      const spd = 1.8 + Math.random() * 4.5
+      particles.push({
+        x: clientX,
+        y: clientY,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 1.2,
+        r: 2.5 + Math.random() * 3.5,
+        color,
+        life: 1,
+      })
+    }
+  }
+
+  function handlePaneClick(pane, ev) {
+    if (!state || !state.started || state.paused || state.won || state.lost) return
+    audio.unlock()
+    const rect = pane.getBoundingClientRect()
+    const x = ((ev.clientX - rect.left) / rect.width) * 1024
+    const y = ((ev.clientY - rect.top) / rect.height) * 768
+
+    const res = engine.clickAt(x, y, Date.now())
+    state = res.state
+    if (res.ignored) return
+
+    if (res.hit) {
+      audio.found(state.combo)
+      spawnParticles(ev.clientX, ev.clientY, '#ecd086', 24)
+      const bonusText = res.bonusSec ? ` · +${res.bonusSec}초` : ''
+      showReward(`+${res.points}점 (${res.diff.label})${bonusText}`)
+      $('#guide').textContent = `발견! ${res.diff.label} (${state.foundCount}/${state.totalDiffs})`
+      syncHUD()
+      if (res.won) handleGameEnd(true)
+    } else {
+      audio.miss()
+      wrongMarks.push({ x, y, until: performance.now() + 700 })
+      stage.classList.remove('shake')
+      void stage.offsetWidth
+      stage.classList.add('shake')
+      const pen = res.penaltySec ? ` (-${res.penaltySec}초)` : ''
+      toast(`여기는 같은 부분입니다${pen}`)
+      syncHUD()
+      if (res.lost) handleGameEnd(false)
+    }
+  }
+
+  function handleGameEnd(won) {
+    if (endHandled) return
+    endHandled = true
+    if (won) {
+      audio.win()
+      const scene = SCENES[state.sceneIndex]
+      const prev = store.cleared[scene.id] || { stars: 0, bestScore: 0 }
+      store.cleared[scene.id] = {
+        stars: Math.max(prev.stars, state.stars),
+        bestScore: Math.max(prev.bestScore, state.score),
+      }
+      store.records = window.BotanicaEngine.rankRecords(store.records, {
+        sceneTitle: scene.title,
+        modeId: state.modeId,
+        modeLabel: state.modeLabel,
+        timed: state.timed,
+        score: state.score,
+        elapsedMs: state.elapsedMs,
+        accuracy: state.accuracy,
+        date: new Date().toISOString().slice(0, 10),
+      })
+      saveStore()
+      renderSceneDots()
+      openResultModal(true)
+    } else {
+      audio.lose()
+      openResultModal(false)
+    }
+  }
+
+  function drawOverlays() {
+    const now = performance.now()
+    const epochNow = Date.now()
+    wrongMarks = wrongMarks.filter((m) => m.until > now)
+
+    for (const ov of [overlayLeft, overlayRight]) {
+      const ctx = ov.getContext('2d')
+      ctx.clearRect(0, 0, 1024, 768)
+      if (!state) continue
+
+      // Found differences
+      for (const d of state.differences) {
+        if (!d.found) continue
+        ctx.save()
+        ctx.strokeStyle = '#8ff0c2'
+        ctx.lineWidth = 6
+        ctx.shadowColor = 'rgba(143, 240, 194, 0.7)'
+        ctx.shadowBlur = 12
+        ctx.beginPath()
+        ctx.arc(d.x, d.y, Math.max(30, d.r * 0.82), 0, Math.PI * 2)
+        ctx.stroke()
+        ctx.strokeStyle = '#ecd086'
+        ctx.lineWidth = 2.5
+        ctx.beginPath()
+        ctx.arc(d.x, d.y, Math.max(36, d.r * 0.94), 0, Math.PI * 2)
+        ctx.stroke()
+        ctx.restore()
+      }
+
+      // Active hint beacon
+      if (state.hintTargetIndex !== null && epochNow < state.hintUntil) {
+        const hd = state.differences[state.hintTargetIndex]
+        if (hd && !hd.found) {
+          const pulse = 0.5 + 0.5 * Math.sin(now / 140)
+          ctx.save()
+          ctx.strokeStyle = `rgba(236, 208, 134, ${0.55 + pulse * 0.45})`
+          ctx.lineWidth = 6
+          ctx.setLineDash([12, 8])
+          ctx.beginPath()
+          ctx.arc(hd.x, hd.y, 38 + pulse * 14, 0, Math.PI * 2)
+          ctx.stroke()
+          ctx.restore()
+        }
+      }
+
+      // Wrong clicks
+      for (const m of wrongMarks) {
+        const alpha = (m.until - now) / 700
+        ctx.save()
+        ctx.strokeStyle = `rgba(255, 118, 118, ${alpha})`
+        ctx.lineWidth = 6
+        ctx.lineCap = 'round'
+        const s = 18
+        ctx.beginPath()
+        ctx.moveTo(m.x - s, m.y - s)
+        ctx.lineTo(m.x + s, m.y + s)
+        ctx.moveTo(m.x + s, m.y - s)
+        ctx.lineTo(m.x - s, m.y + s)
+        ctx.stroke()
+        ctx.restore()
+      }
+
+      // Synchronized hover reticle
+      if (hoverPos && state.started && !state.paused && !state.won && !state.lost) {
+        ctx.save()
+        ctx.strokeStyle = 'rgba(236, 208, 134, 0.72)'
+        ctx.lineWidth = 2.2
+        ctx.beginPath()
+        ctx.arc(hoverPos.x, hoverPos.y, 16, 0, Math.PI * 2)
+        ctx.stroke()
+        ctx.beginPath()
+        ctx.moveTo(hoverPos.x - 24, hoverPos.y)
+        ctx.lineTo(hoverPos.x - 8, hoverPos.y)
+        ctx.moveTo(hoverPos.x + 8, hoverPos.y)
+        ctx.lineTo(hoverPos.x + 24, hoverPos.y)
+        ctx.moveTo(hoverPos.x, hoverPos.y - 24)
+        ctx.lineTo(hoverPos.x, hoverPos.y - 8)
+        ctx.moveTo(hoverPos.x, hoverPos.y + 8)
+        ctx.lineTo(hoverPos.x, hoverPos.y + 24)
+        ctx.stroke()
+        ctx.restore()
+      }
+    }
+
+    // Update magnifying loupes
+    if (store.prefs.loupe && hoverPos && state && state.started && !state.paused) {
+      const srcSize = 96
+      const sx = Math.max(0, Math.min(1024 - srcSize, hoverPos.x - srcSize / 2))
+      const sy = Math.max(0, Math.min(768 - srcSize, hoverPos.y - srcSize / 2))
+      for (const [src, dst] of [
+        [canvasLeft, loupeLeft],
+        [canvasRight, loupeRight],
+      ]) {
+        const lctx = dst.getContext('2d')
+        lctx.clearRect(0, 0, 160, 160)
+        lctx.drawImage(src, sx, sy, srcSize, srcSize, 0, 0, 160, 160)
+        lctx.strokeStyle = 'rgba(236, 208, 134, 0.65)'
+        lctx.lineWidth = 1.5
+        lctx.beginPath()
+        lctx.moveTo(80, 68)
+        lctx.lineTo(80, 92)
+        lctx.moveTo(68, 80)
+        lctx.lineTo(92, 80)
+        lctx.stroke()
+      }
+    }
+  }
+
+  // Modal helpers
+  function openModal(title, bodyHtml, onReady) {
+    modalContent.innerHTML = `<div class="modal-head"><h2>${title}</h2><button class="close-btn" id="closeModalBtn" aria-label="닫기">${icon('close')}</button></div>${bodyHtml}`
+    $('#closeModalBtn').onclick = () => popup.close()
+    if (onReady) onReady()
+    if (!popup.open) popup.showModal()
+  }
+
+  function openResultModal(won) {
+    const scene = SCENES[state.sceneIndex]
+    const starStr = won ? '★'.repeat(state.stars) + '☆'.repeat(3 - state.stars) : '☆☆☆'
+    const title = won ? '온실의 비밀을 모두 찾았습니다!' : '시간이 종료되었습니다'
+    openModal(
+      title,
+      `<div class="result-summary">
+        <div class="result-stars">${starStr}</div>
+        <p style="margin:0;color:var(--muted)">${scene.title} · ${state.modeLabel} (${state.timed ? '시간 도전' : '클래식'})</p>
+        <div class="result-grid">
+          <div class="result-box"><span>최종 점수</span><b>${state.score}</b></div>
+          <div class="result-box"><span>소요 시간</span><b>${fmtTime(state.elapsedMs)}</b></div>
+          <div class="result-box"><span>정확도</span><b>${state.accuracy}%</b></div>
+        </div>
+        <div class="overlay-actions">
+          <button id="resNext" class="primary-cta">${won ? '다음 장면으로' : '다시 도전'}</button>
+          <button id="resReplay" class="ghost-btn">이 장면 다시하기</button>
+        </div>
+      </div>`,
+      () => {
+        $('#resNext').onclick = () => {
+          popup.close()
+          if (won) {
+            store.prefs.sceneIndex = (state.sceneIndex + 1) % SCENES.length
+            saveStore()
+          }
+          setupGame()
+          startGame()
+        }
+        $('#resReplay').onclick = () => {
+          popup.close()
+          setupGame()
+          startGame()
+        }
+      },
+    )
+  }
+
+  function openGallery() {
+    audio.click()
+    const clearedCount = Object.keys(store.cleared).length
+    const items = SCENES.map((sc, idx) => {
+      const rec = store.cleared[sc.id]
+      const stars = rec ? '★'.repeat(rec.stars) + '☆'.repeat(3 - rec.stars) : '미발견'
+      return `<div class="gallery-item ${rec ? '' : 'locked'}" data-idx="${idx}">
+        <canvas width="1024" height="768" id="gal_${idx}"></canvas>
+        <div class="gallery-meta"><strong>${idx + 1}. ${sc.title}</strong><span>${stars}${rec ? ' · ' + rec.bestScore + '점' : ''}</span></div>
+      </div>`
+    }).join('')
+    openModal(`온실 도감 (${clearedCount} / ${SCENES.length})`, `<div class="gallery-grid">${items}</div>`, () => {
+      SCENES.forEach((sc, idx) => {
+        const c = $(`#gal_${idx}`)
+        if (c) renderSceneToCanvas(c, sc, false, 0)
+      })
+      modalContent.querySelectorAll('.gallery-item').forEach((el) => {
+        el.onclick = () => {
+          store.prefs.sceneIndex = Number(el.dataset.idx)
+          saveStore()
+          popup.close()
+          setupGame()
+        }
+      })
+    })
+  }
+
+  function openRecords() {
+    audio.click()
+    const rows = store.records.length
+      ? store.records
+          .slice(0, 15)
+          .map(
+            (r, i) =>
+              `<tr><td>${i + 1}</td><td>${r.sceneTitle}</td><td>${r.modeLabel} · ${r.timed ? '시간' : '클래식'}</td><td><strong>${r.score}</strong></td><td>${fmtTime(r.elapsedMs)}</td><td>${r.accuracy}%</td></tr>`,
+          )
+          .join('')
+      : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">아직 기록이 없습니다. 첫 장면을 완료해 보세요!</td></tr>`
+    openModal(
+      '최고 기록',
+      `<table class="records-table"><thead><tr><th>#</th><th>장면</th><th>모드</th><th>점수</th><th>시간</th><th>정확도</th></tr></thead><tbody>${rows}</tbody></table>`,
+    )
+  }
+
+  function openSettings() {
+    audio.click()
+    openModal(
+      '환경 설정',
+      `<div>
+        <div class="setting-row"><label><strong>배경 음악</strong><small>온실 하프 앰비언트 배경음</small></label><input type="checkbox" id="optMusic" ${store.prefs.music ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>효과음</strong><small>발견, 힌트, 클릭 효과음</small></label><input type="checkbox" id="optSfx" ${store.prefs.sfx ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>동기화 돋보기</strong><small>마우스 위치를 양쪽 화면에서 확대 비교</small></label><input type="checkbox" id="optLoupe" ${store.prefs.loupe ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>자동 일시정지</strong><small>창을 벗어나면 자동으로 일시정지</small></label><input type="checkbox" id="optAutoPause" ${store.prefs.autoPause ? 'checked' : ''}></div>
+        <div class="setting-row"><label><strong>모션 줄이기</strong><small>입자 효과와 흔들림 애니메이션 최소화</small></label><input type="checkbox" id="optReduced" ${store.prefs.reduced ? 'checked' : ''}></div>
+      </div>`,
+      () => {
+        $('#optMusic').onchange = (e) => {
+          store.prefs.music = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+        $('#optSfx').onchange = (e) => {
+          store.prefs.sfx = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+        $('#optLoupe').onchange = (e) => {
+          store.prefs.loupe = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+        $('#optAutoPause').onchange = (e) => {
+          store.prefs.autoPause = e.target.checked
+          saveStore()
+        }
+        $('#optReduced').onchange = (e) => {
+          store.prefs.reduced = e.target.checked
+          applyPrefs()
+          saveStore()
+        }
+      },
+    )
+  }
+
+  // Event bindings
+  for (const pane of [$('#paneLeft'), $('#paneRight')]) {
+    pane.addEventListener('pointermove', (ev) => {
+      const rect = pane.getBoundingClientRect()
+      hoverPos = {
+        x: ((ev.clientX - rect.left) / rect.width) * 1024,
+        y: ((ev.clientY - rect.top) / rect.height) * 768,
+      }
+    })
+    pane.addEventListener('pointerleave', () => {
+      hoverPos = null
+    })
+    pane.addEventListener('click', (ev) => handlePaneClick(pane, ev))
+  }
+
+  $('#startBtn').onclick = startGame
+  $('#resumeBtn').onclick = () => {
+    audio.click()
+    state = engine.togglePause(false, Date.now())
+    $('#pauseOverlay').classList.add('hidden')
+    stage.classList.remove('locked')
+    audio.setPaused(false)
+    syncHUD()
+  }
+  $('#restartFromPause').onclick = () => {
+    audio.click()
+    setupGame()
+    startGame()
+  }
+  $('#resetBtn').onclick = () => {
+    audio.unlock()
+    audio.click()
+    setupGame()
+    startGame()
+  }
+  $('#hintBtn').onclick = () => {
+    audio.unlock()
+    const res = engine.useHint(Date.now())
+    state = res.state
+    if (res.ok) {
+      audio.hint()
+      toast(`힌트: ${res.diff.label}`)
+      syncHUD()
+    }
+  }
+  $('#pauseBtn').onclick = () => {
+    if (!state || !state.started || state.won || state.lost) return
+    audio.click()
+    state = engine.togglePause(undefined, Date.now())
+    $('#pauseOverlay').classList.toggle('hidden', !state.paused)
+    stage.classList.toggle('locked', state.paused)
+    audio.setPaused(state.paused)
+    syncHUD()
+  }
+  $('#classic').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.timed = false
+    saveStore()
+    setupGame()
+  }
+  $('#rush').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.timed = true
+    saveStore()
+    setupGame()
+  }
+  $('#prevScene').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.sceneIndex = (store.prefs.sceneIndex - 1 + SCENES.length) % SCENES.length
+    saveStore()
+    setupGame()
+  }
+  $('#nextScene').onclick = () => {
+    audio.unlock()
+    audio.click()
+    store.prefs.sceneIndex = (store.prefs.sceneIndex + 1) % SCENES.length
+    saveStore()
+    setupGame()
+  }
+  $('#loupeBtn').onclick = () => {
+    audio.click()
+    store.prefs.loupe = !store.prefs.loupe
+    applyPrefs()
+    saveStore()
+  }
+  $('#galleryBtn').onclick = openGallery
+  $('#recordsBtn').onclick = openRecords
+  $('#settingsBtn').onclick = openSettings
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (popup.open) popup.close()
+      else $('#pauseBtn').click()
+    } else if (!popup.open && (e.key === 'h' || e.key === 'H')) {
+      $('#hintBtn').click()
+    } else if (!popup.open && (e.key === 'm' || e.key === 'M')) {
+      $('#loupeBtn').click()
+    }
+  })
+
+  window.addEventListener('blur', () => {
+    if (store.prefs.autoPause && state && state.started && !state.paused && !state.won && !state.lost) {
+      state = engine.togglePause(true, Date.now())
+      $('#pauseOverlay').classList.remove('hidden')
+      stage.classList.add('locked')
+      audio.setPaused(true)
+      syncHUD()
+    }
+  })
+
+  // Ambient firefly particles + FX loop
+  const ambCanvas = $('#ambient')
+  const fxCanvas = $('#fx')
+  const fireflies = Array.from({ length: 34 }, () => ({
+    x: Math.random(),
+    y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00025,
+    vy: -0.0001 - Math.random() * 0.00025,
+    r: 1.4 + Math.random() * 2.4,
+    phase: Math.random() * Math.PI * 2,
+  }))
+
+  function resizeFull() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    for (const c of [ambCanvas, fxCanvas]) {
+      c.width = Math.floor(window.innerWidth * dpr)
+      c.height = Math.floor(window.innerHeight * dpr)
+      c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+  }
+  window.addEventListener('resize', resizeFull)
+  resizeFull()
+
+  function loop() {
+    if (state && state.started && !state.paused && !state.won && !state.lost) {
+      state = engine.tick(Date.now())
+      syncHUD()
+      if (state.lost) handleGameEnd(false)
+    }
+    drawOverlays()
+
+    // Ambient fireflies
+    const actx = ambCanvas.getContext('2d')
+    const W = window.innerWidth
+    const H = window.innerHeight
+    actx.clearRect(0, 0, W, H)
+    if (!store.prefs.reduced) {
+      for (const f of fireflies) {
+        f.x = (f.x + f.vx + 1) % 1
+        f.y = (f.y + f.vy + 1) % 1
+        f.phase += 0.025
+        const a = 0.25 + 0.5 * (0.5 + 0.5 * Math.sin(f.phase))
+        actx.fillStyle = `rgba(236, 212, 134, ${a})`
+        actx.beginPath()
+        actx.arc(f.x * W, f.y * H, f.r, 0, Math.PI * 2)
+        actx.fill()
+      }
+    }
+
+    // FX particles
+    const fctx = fxCanvas.getContext('2d')
+    fctx.clearRect(0, 0, W, H)
+    particles = particles.filter((p) => p.life > 0.02)
+    for (const p of particles) {
+      p.x += p.vx
+      p.y += p.vy
+      p.vy += 0.14
+      p.life *= 0.94
+      fctx.globalAlpha = p.life
+      fctx.fillStyle = p.color
+      fctx.beginPath()
+      fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
+      fctx.fill()
+    }
+    fctx.globalAlpha = 1
+
+    requestAnimationFrame(loop)
+  }
+
+  buildModeTabs()
+  applyPrefs()
+  setupGame()
+  hydrateFromHost()
+  requestAnimationFrame(loop)
+})()
+
+</script>
+</body>
+</html>
